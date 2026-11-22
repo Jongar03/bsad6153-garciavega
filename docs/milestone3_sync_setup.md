@@ -29,10 +29,12 @@ scheduled runs.
 
 ## Activation evidence
 
-- PR 1 URL: pending.
+- PR 1: https://github.com/Jongar03/bsad6153-garciavega/pull/7 (merged, confirmed by student).
+- PR 2: https://github.com/Jongar03/bsad6153-garciavega/pull/8 (draft at last confirmation).
 - Actions page: https://github.com/Jongar03/bsad6153-garciavega/actions
-- Repository secrets configured: not yet verified.
-- Workflow merged into main: not yet verified.
-- Successful GitHub manual run: pending.
-- First successful scheduled run: pending.
-- Scheduled runs spanning 48 hours: pending.
+- Repository secrets configured: student confirmed DATABASE_URL and API_FOOTBALL_KEY; the successful GitHub sync demonstrated usable credentials.
+- Workflow merged into main: confirmed by student and successful Actions execution on main.
+- Successful GitHub manual run: https://github.com/Jongar03/bsad6153-garciavega/actions/runs/43915394227 (33 fetched, 0 inserted, 0 updated).
+- First successful scheduled run started: 2026-11-17 01:41:35.001646+00 (UTC).
+- Scheduled runs spanning 48 hours: verified from student-supplied Supabase results on 2026-11-22. Ten successful scheduled runs span 4 days 17:52:04.3831; latest start 2026-11-21 19:33:39.384746+00 (UTC). requirement_met=true. Query and evidence: docs/sync_tests.md.
+- Final secret/history verification, student review, screencast, and PR 2 finalization: still pending. Email alert delivery has not been verified.
