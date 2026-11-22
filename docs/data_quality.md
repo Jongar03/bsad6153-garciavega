@@ -240,7 +240,13 @@ use an unchanged row's old last_updated_at as the sole freshness indicator.
   record, or scheduled-run-specific data quirk has yet been established.
 - The first golden-reference check passed all 11 answerable queries and saved
   a baseline; four decline cases describe expected behavior, not tested chatbot
-  responses. The later scheduled-sync comparison is still pending.
+  responses. The follow-up on 2026-11-17 also passed after two additional
+  scheduled successes: Q14 changed and the ten football answers stayed unchanged.
+- Evidence update supplied on 2026-11-22: 10 successful scheduled runs span
+  4 days 17:52:04.3831, from 2026-11-17 01:41:35.001646+00 through
+  2026-11-21 19:33:39.384746+00 (UTC start times). The Part D requirement is met;
+  the query and screenshot transcription are in docs/sync_tests.md. Earlier
+  row counts and quality measurements above remain dated snapshots.
 
 ### Part H: ownership and alerting
 
@@ -266,10 +272,9 @@ when freshness or coverage limits make answers unreliable.
 This section records the supplied Q01-Q09 measurements, including operational
 counts, parent-field missing-value and duplicate-name checks, and observed
 status/season date ranges. Broader source-level identity and timestamp checks
-could extend it. Part H documentation is now provided above; verification of
-three successful scheduled runs spanning at least 48 hours, the follow-up
-reference comparison after two additional scheduled successes, and the final
-student review/screencast remain pending. The historical raw-file
+could extend it. Part H documentation, the required scheduled-run span, and
+the reference follow-up are now documented. Final student review, secret/history
+verification, screencast, and PR/submission finalization remain pending. The historical raw-file
 analysis below is preserved separately and was not remeasured by these SQL queries.
 
 ## Earlier raw-file analysis — 6 November 2026

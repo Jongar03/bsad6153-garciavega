@@ -95,8 +95,14 @@ old when a recently checked row has not changed.
   these tests. Synthetic update testing does not establish a live source change.
 - 2026-11-16: PR 1 (#7) was merged and the GitHub manual run succeeded. At the
   latest supplied Actions-list screenshot, only the manual run was visible.
-  Three scheduled successes spanning 48 hours and the reference-answer follow-up
-  after two additional scheduled successes have not yet been verified.
+  Those items were pending at that observation; later evidence is recorded below.
+- 2026-11-17: the reference follow-up passed all 11 answerable queries after two
+  additional scheduled successes. Only Q14's operational-history answer changed.
+- 2026-11-22 evidence update: the student's Supabase result confirmed 10
+  successful scheduled runs from 2026-11-17 01:41:35.001646+00 through
+  2026-11-21 19:33:39.384746+00 (UTC start times), a span of 4 days
+  17:52:04.3831. The 48-hour requirement is met. This updates scheduling evidence,
+  not the dated football-data measurements. See docs/sync_tests.md for the query.
 
 ### Ownership and failure response
 

@@ -97,6 +97,16 @@ comparison and explanation in docs/sync_tests.md.
 
 On 2026-11-16, local CSV validation passed (15 questions, 9 baseline, 4 decline)
 and all six offline checker tests passed. No database connection was made.
-Live execution as app_reader,
-the first saved answer baseline, and the post-schedule comparison are pending.
-Do not describe offline validation as successful database execution.
+The original question set subsequently passed live checks as app_reader:
+results/baseline.json (2026-11-16) and results/followup.json (2026-11-17).
+All 11 answerable queries passed after two additional successful scheduled
+syncs. Q14 changed; the ten football answers did not. See docs/sync_tests.md.
+
+Q07 and Q15 were briefly revised, then the original question set was restored
+and pushed in commit 2f281fb. The original baseline/followup are the applicable
+submission evidence. golden_questions_v1.csv preserves that original set;
+any baseline_v2.json from the temporary revision is not the final-set baseline.
+Do not overwrite saved evidence or claim that the decline cases tested a chatbot.
+
+The separate 48-hour automation requirement was verified on 2026-11-22 from
+student-supplied results: ten successful scheduled runs across 4 days 17:52:04.3831.

@@ -1,5 +1,57 @@
 # Sync test evidence
 
+## Part D: scheduled-run requirement verified — 22 November 2026
+
+Evidence: the student ran the aggregate query below in Supabase and supplied
+its result screenshot. The assistant transcribed the screenshot; it did not
+query the database for this update. The query did not include a checked_at
+column, so 22 November is the date the evidence was supplied, not a captured
+SQL measurement timestamp. All timestamps below are UTC.
+
+```sql
+SELECT
+    COUNT(*) AS successful_scheduled_runs,
+    MIN(started_at) AS first_started_at,
+    MAX(started_at) AS latest_started_at,
+    MAX(started_at) - MIN(started_at) AS time_span,
+    COUNT(*) >= 3
+      AND MAX(started_at) - MIN(started_at) >= INTERVAL '48 hours'
+      AS requirement_met
+FROM public.sync_runs
+WHERE status = 'success'
+  AND trigger = 'schedule'
+  AND is_dry_run = false
+  AND finished_at IS NOT NULL;
+```
+
+| Field | Observed value |
+| --- | --- |
+| successful_scheduled_runs | 10 |
+| first_started_at | 2026-11-17 01:41:35.001646+00 |
+| latest_started_at | 2026-11-21 19:33:39.384746+00 |
+| time_span | 4 days 17:52:04.3831 |
+| requirement_met | true |
+
+This exceeds three successful automatic runs spanning 48 hours. The query
+excludes manual runs, previews, failed runs, and unfinished runs. The span is
+between run start times, with successful completion required for every counted
+row. This proves the assignment threshold, not that every expected execution
+occurred or that there were no failures or delays.
+
+The supplied GitHub Actions-list screenshot also shows green scheduled runs
+#2 through #6 and the separate manual test #1. That screenshot contains fewer
+runs than the later database count; it is not presented as a ten-run screenshot.
+For submission, link the live Actions page and show the relevant run dates.
+
+- [Workflow run list](https://github.com/Jongar03/bsad6153-garciavega/actions/workflows/sync.yml)
+- [Successful GitHub manual smoke test](https://github.com/Jongar03/bsad6153-garciavega/actions/runs/43915394227)
+- [PR 1: merged setup](https://github.com/Jongar03/bsad6153-garciavega/pull/7)
+- [PR 2: validation and documentation](https://github.com/Jongar03/bsad6153-garciavega/pull/8)
+
+Part D's scheduling-evidence requirement is complete. Final student review,
+secret/history verification, screencast, and PR/submission finalization remain.
+
+
 ## Part G: student-run break-it tests — 2026-11-16
 
 Evidence below was transcribed from the student's PowerShell output and
@@ -212,8 +264,9 @@ database was never loaded.
 
 **Part G evidence is now complete:** two documented break-it tests plus the
 required reference comparison after two additional successful scheduled syncs.
-The separate Part D requirement of at least three successful scheduled runs
-spanning at least 48 hours remains pending; this comparison does not satisfy it.
+The separate Part D requirement was subsequently verified using the scheduled-run
+aggregate above. The two-run reference comparison alone did not establish the
+48-hour span.
 
 ## Part D pre-schedule incremental check — 2026-11-16
 
@@ -292,6 +345,6 @@ in the API response is unchanged, only those mapped into our tables. No data or
 checkpoint changes were committed. Incremental date-filter access still needs
 a separate test after a successful committed checkpoint exists.
 
-This preview is not a scheduled run. Part C's sync_runs logging has not yet
-been implemented, so this preview has no persistent sync_runs row and does not
+This preview is not a scheduled run. Part C's sync_runs logging had not yet
+been implemented at the time, so this preview has no persistent sync_runs row and does not
 replace the required Part G evidence.
