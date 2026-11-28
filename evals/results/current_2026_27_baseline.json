@@ -1,0 +1,6090 @@
+{
+  "checked_at_utc": "2026-11-28T20:10:37.324327+00:00",
+  "database_user": "app_reader",
+  "question_set_sha256": "828503cb3e2cefda4441f9d940d6b165249f32b706d8796ef561b4c4c26323d3",
+  "successful_scheduled_run_ids": [
+    "0a855e23-cbaf-4640-b078-a688eb44091a",
+    "18aa2575-832f-4784-869b-88ed31c23e4c",
+    "197d3336-e7d6-4272-bad1-ed237798e759",
+    "3d0d7fd1-a874-489a-a8fd-62f846283831",
+    "5c249888-09b7-4827-a115-3973915d2375",
+    "62dc8fc9-2371-42f6-bbcd-036ad459a9e2",
+    "6d1a4165-982a-4a1d-8268-371cb8401c20",
+    "6ece9a99-a4c2-40b0-a143-695a4b8a2d37",
+    "79a36b6b-e33e-4f08-9820-585827969fe5",
+    "7babb311-013c-450f-ab48-b75f71bb56b1",
+    "9c9fb5a3-1651-46ee-bf9e-f22461ca9c29",
+    "a3189445-17f2-4f0e-b581-a7f07a494842",
+    "a5225741-bfa3-40ed-9d99-81894eb282bc",
+    "b4c11dbb-6db8-42f8-a49d-311742f994c8",
+    "bd379bb9-a081-4de4-a475-8aa14499301e",
+    "bd83224f-25a1-49c1-bedc-73d80ddc8fb0",
+    "d15a73de-b9e9-459f-858c-8ce48f05265f",
+    "d76970a8-c2ee-489f-81e3-d3195ad6dc4d",
+    "d9427105-4246-4cbe-a117-7cbc69df4902",
+    "db926c4a-7bc5-4a79-949a-33f5e7772f7f",
+    "df16c91e-d8f9-4a07-a24d-25c2cad64263",
+    "e2d04250-969d-432c-82f5-d50da5a4548f",
+    "f38c2244-b7de-4602-9391-eee4e437f77c"
+  ],
+  "passed": true,
+  "results": [
+    {
+      "id": "Q01",
+      "status": "pass",
+      "columns": [
+        "league",
+        "team",
+        "matches_counted",
+        "home_wins",
+        "win_percent"
+      ],
+      "rows": [
+        [
+          "Primera Division",
+          "FC Barcelona",
+          7,
+          6,
+          "85.71"
+        ],
+        [
+          "Primera Division",
+          "Real Madrid CF",
+          6,
+          6,
+          "100.00"
+        ],
+        [
+          "Serie A",
+          "FC Internazionale Milano",
+          6,
+          6,
+          "100.00"
+        ],
+        [
+          "Serie A",
+          "Frosinone Calcio",
+          7,
+          6,
+          "85.71"
+        ],
+        [
+          "Bundesliga",
+          "RB Leipzig",
+          5,
+          5,
+          "100.00"
+        ],
+        [
+          "Ligue 1",
+          "Paris FC",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Premier League",
+          "Arsenal FC",
+          5,
+          5,
+          "100.00"
+        ],
+        [
+          "Primera Division",
+          "Real Betis Balompi\u00e9",
+          7,
+          5,
+          "71.43"
+        ],
+        [
+          "Serie A",
+          "AC Milan",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Serie A",
+          "AS Roma",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Serie A",
+          "SS Lazio",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Bundesliga",
+          "Bayer 04 Leverkusen",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Bundesliga",
+          "Borussia Dortmund",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Freiburg",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Bundesliga",
+          "SV Werder Bremen",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Ligue 1",
+          "Olympique Lyonnais",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Rennais FC 1901",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Premier League",
+          "Brentford FC",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Premier League",
+          "Brighton & Hove Albion FC",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Premier League",
+          "Manchester City FC",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Primera Division",
+          "Club Atl\u00e9tico de Madrid",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Primera Division",
+          "Deportivo Alav\u00e9s",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Primera Division",
+          "Real Racing Club de Santander",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Primera Division",
+          "Real Sociedad de F\u00fatbol",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Serie A",
+          "Como 1907",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Serie A",
+          "Juventus FC",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Bundesliga",
+          "Eintracht Frankfurt",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Bayern M\u00fcnchen",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "Hamburger SV",
+          4,
+          3,
+          "75.00"
+        ],
+        [
+          "Bundesliga",
+          "SV 07 Elversberg",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "TSG 1899 Hoffenheim",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Ligue 1",
+          "Lille OSC",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "OGC Nice",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Olympique de Marseille",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Paris Saint-Germain FC",
+          4,
+          3,
+          "75.00"
+        ],
+        [
+          "Ligue 1",
+          "Racing Club de Lens",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Brestois 29",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "AFC Bournemouth",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Chelsea FC",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Coventry City FC",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Everton FC",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Premier League",
+          "Leeds United FC",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Tottenham Hotspur FC",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Primera Division",
+          "Athletic Club",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "CA Osasuna",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Getafe CF",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Rayo Vallecano de Madrid",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Primera Division",
+          "Sevilla FC",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "AC Monza",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "Atalanta BC",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "Genoa CFC",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "SSC Napoli",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FC K\u00f6ln",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Augsburg",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Bundesliga",
+          "SC Paderborn 07",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "VfB Stuttgart",
+          4,
+          2,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "AJ Auxerre",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "AS Monaco FC",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "ES Troyes AC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "FC Lorient",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "RC Strasbourg Alsace",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "Toulouse FC",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Premier League",
+          "Hull City AFC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Ipswich Town FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Liverpool FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Nottingham Forest FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Sunderland AFC",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Primera Division",
+          "Levante UD",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "RC Celta de Vigo",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "RC Deportivo La Coru\u00f1a",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Primera Division",
+          "Villarreal CF",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Cagliari Calcio",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Serie A",
+          "Torino FC",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Serie A",
+          "US Sassuolo Calcio",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Venezia FC",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Bundesliga",
+          "1. FC Union Berlin",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "Angers SCO",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Ligue 1",
+          "Le Mans FC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Aston Villa FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Crystal Palace FC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Fulham FC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Manchester United FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Newcastle United FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Primera Division",
+          "RCD Espanyol de Barcelona",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Bologna FC 1909",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Parma Calcio 1913",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Serie A",
+          "US Lecce",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FSV Mainz 05",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "Borussia M\u00f6nchengladbach",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Schalke 04",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Ligue 1",
+          "Le Havre AC",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Elche CF",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "M\u00e1laga CF",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Valencia CF",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "ACF Fiorentina",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "Udinese Calcio",
+          6,
+          0,
+          "0.00"
+        ]
+      ]
+    },
+    {
+      "id": "Q02",
+      "status": "pass",
+      "columns": [
+        "league",
+        "team",
+        "matches_counted",
+        "away_wins",
+        "win_percent"
+      ],
+      "rows": [
+        [
+          "Primera Division",
+          "Club Atl\u00e9tico de Madrid",
+          8,
+          7,
+          "87.50"
+        ],
+        [
+          "Primera Division",
+          "FC Barcelona",
+          6,
+          6,
+          "100.00"
+        ],
+        [
+          "Serie A",
+          "SS Lazio",
+          7,
+          6,
+          "85.71"
+        ],
+        [
+          "Ligue 1",
+          "Paris Saint-Germain FC",
+          7,
+          5,
+          "71.43"
+        ],
+        [
+          "Primera Division",
+          "Real Madrid CF",
+          7,
+          5,
+          "71.43"
+        ],
+        [
+          "Premier League",
+          "Arsenal FC",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Premier League",
+          "Liverpool FC",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Serie A",
+          "AS Roma",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Serie A",
+          "Bologna FC 1909",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Serie A",
+          "Como 1907",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Bundesliga",
+          "1. FSV Mainz 05",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "Borussia Dortmund",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Bayern M\u00fcnchen",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Freiburg",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Ligue 1",
+          "Lille OSC",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Ligue 1",
+          "Olympique de Marseille",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Brestois 29",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Brighton & Hove Albion FC",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Manchester City FC",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Primera Division",
+          "RCD Espanyol de Barcelona",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Real Betis Balompi\u00e9",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Real Sociedad de F\u00fatbol",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Valencia CF",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "AC Milan",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "Cagliari Calcio",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "FC Internazionale Milano",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Bundesliga",
+          "Bayer 04 Leverkusen",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "RB Leipzig",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "VfB Stuttgart",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "AS Monaco FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "FC Lorient",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "OGC Nice",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "Olympique Lyonnais",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "Paris FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "Racing Club de Lens",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "AFC Bournemouth",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Premier League",
+          "Aston Villa FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Chelsea FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Leeds United FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Newcastle United FC",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Primera Division",
+          "Athletic Club",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Primera Division",
+          "Elche CF",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "Real Racing Club de Santander",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "Sevilla FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Primera Division",
+          "Villarreal CF",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Serie A",
+          "ACF Fiorentina",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Genoa CFC",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Serie A",
+          "Juventus FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "SSC Napoli",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Torino FC",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "US Lecce",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Bundesliga",
+          "Borussia M\u00f6nchengladbach",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Bundesliga",
+          "Eintracht Frankfurt",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Augsburg",
+          4,
+          1,
+          "25.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Schalke 04",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "Hamburger SV",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Bundesliga",
+          "SV 07 Elversberg",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "SV Werder Bremen",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "TSG 1899 Hoffenheim",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "AJ Auxerre",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "Angers SCO",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "ES Troyes AC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "Le Mans FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "RC Strasbourg Alsace",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "Stade Rennais FC 1901",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "Toulouse FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Brentford FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Coventry City FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Crystal Palace FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Everton FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Fulham FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Hull City AFC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Ipswich Town FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Nottingham Forest FC",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Tottenham Hotspur FC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Primera Division",
+          "CA Osasuna",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Primera Division",
+          "Rayo Vallecano de Madrid",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Primera Division",
+          "RC Deportivo La Coru\u00f1a",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Serie A",
+          "Atalanta BC",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Serie A",
+          "Frosinone Calcio",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Parma Calcio 1913",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Udinese Calcio",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Bundesliga",
+          "1. FC K\u00f6ln",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FC Union Berlin",
+          4,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Paderborn 07",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Ligue 1",
+          "Le Havre AC",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Premier League",
+          "Manchester United FC",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Premier League",
+          "Sunderland AFC",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Deportivo Alav\u00e9s",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Getafe CF",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Levante UD",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "M\u00e1laga CF",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "RC Celta de Vigo",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "AC Monza",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "US Sassuolo Calcio",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "Venezia FC",
+          6,
+          0,
+          "0.00"
+        ]
+      ]
+    },
+    {
+      "id": "Q03",
+      "status": "pass",
+      "columns": [
+        "match_date",
+        "home_team",
+        "away_team",
+        "status",
+        "home_goals",
+        "away_goals"
+      ],
+      "rows": [
+        [
+          "2026-11-01T16:30:00+00:00",
+          "Liverpool FC",
+          "Arsenal FC",
+          "FT",
+          0,
+          1
+        ],
+        [
+          "2027-02-06T15:00:00+00:00",
+          "Arsenal FC",
+          "Liverpool FC",
+          "NS",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "Q04",
+      "status": "pass",
+      "columns": [
+        "league",
+        "team_id",
+        "team",
+        "matches_counted",
+        "goals_scored",
+        "goals_conceded",
+        "points",
+        "points_per_match",
+        "first_match",
+        "last_match"
+      ],
+      "rows": [
+        [
+          "Ligue 1",
+          -524,
+          "Paris Saint-Germain FC",
+          5,
+          14,
+          4,
+          15,
+          "3.00",
+          "2026-10-17T15:15:00+00:00",
+          "2026-11-21T16:15:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -86,
+          "Real Madrid CF",
+          5,
+          14,
+          3,
+          15,
+          "3.00",
+          "2026-10-18T19:00:00+00:00",
+          "2026-11-21T20:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -1044,
+          "AFC Bournemouth",
+          5,
+          11,
+          1,
+          15,
+          "3.00",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -100,
+          "AS Roma",
+          5,
+          20,
+          8,
+          13,
+          "2.60",
+          "2026-10-24T16:00:00+00:00",
+          "2026-11-21T17:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -110,
+          "SS Lazio",
+          5,
+          14,
+          5,
+          13,
+          "2.60",
+          "2026-10-27T17:30:00+00:00",
+          "2026-11-28T17:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -57,
+          "Arsenal FC",
+          5,
+          7,
+          2,
+          13,
+          "2.60",
+          "2026-10-18T15:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -721,
+          "RB Leipzig",
+          5,
+          17,
+          9,
+          12,
+          "2.40",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -81,
+          "FC Barcelona",
+          5,
+          17,
+          8,
+          12,
+          "2.40",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-22T13:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -516,
+          "Olympique de Marseille",
+          5,
+          15,
+          9,
+          12,
+          "2.40",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -98,
+          "AC Milan",
+          5,
+          14,
+          7,
+          12,
+          "2.40",
+          "2026-10-25T19:45:00+00:00",
+          "2026-11-22T17:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -64,
+          "Liverpool FC",
+          5,
+          11,
+          3,
+          12,
+          "2.40",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-22T16:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -78,
+          "Club Atl\u00e9tico de Madrid",
+          5,
+          10,
+          4,
+          12,
+          "2.40",
+          "2026-10-24T19:00:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -5335,
+          "Real Racing Club de Santander",
+          5,
+          10,
+          8,
+          12,
+          "2.40",
+          "2026-10-24T14:15:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -73,
+          "Tottenham Hotspur FC",
+          5,
+          9,
+          2,
+          12,
+          "2.40",
+          "2026-10-19T19:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -7397,
+          "Como 1907",
+          5,
+          8,
+          3,
+          12,
+          "2.40",
+          "2026-10-24T13:00:00+00:00",
+          "2026-11-21T14:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -107,
+          "Genoa CFC",
+          5,
+          8,
+          3,
+          12,
+          "2.40",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -512,
+          "Stade Brestois 29",
+          5,
+          7,
+          2,
+          12,
+          "2.40",
+          "2026-10-23T18:45:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -5,
+          "FC Bayern M\u00fcnchen",
+          5,
+          14,
+          6,
+          11,
+          "2.20",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-20T19:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -103,
+          "Bologna FC 1909",
+          5,
+          9,
+          5,
+          11,
+          "2.20",
+          "2026-10-28T17:30:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -4,
+          "Borussia Dortmund",
+          5,
+          6,
+          3,
+          11,
+          "2.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -12,
+          "SV Werder Bremen",
+          5,
+          12,
+          6,
+          10,
+          "2.00",
+          "2026-10-24T13:30:00+00:00",
+          "2026-11-27T19:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -402,
+          "Brentford FC",
+          5,
+          11,
+          3,
+          10,
+          "2.00",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -77,
+          "Athletic Club",
+          5,
+          11,
+          6,
+          10,
+          "2.00",
+          "2026-10-25T13:00:00+00:00",
+          "2026-11-28T15:15:00+00:00"
+        ],
+        [
+          "Serie A",
+          -108,
+          "FC Internazionale Milano",
+          5,
+          11,
+          8,
+          10,
+          "2.00",
+          "2026-10-25T11:30:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -109,
+          "Juventus FC",
+          5,
+          10,
+          4,
+          10,
+          "2.00",
+          "2026-10-25T17:00:00+00:00",
+          "2026-11-22T11:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -341,
+          "Leeds United FC",
+          5,
+          8,
+          3,
+          10,
+          "2.00",
+          "2026-10-25T16:30:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -19,
+          "Eintracht Frankfurt",
+          5,
+          7,
+          4,
+          10,
+          "2.00",
+          "2026-10-16T18:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -522,
+          "OGC Nice",
+          5,
+          12,
+          8,
+          9,
+          "1.80",
+          "2026-10-18T18:45:00+00:00",
+          "2026-11-21T16:15:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -92,
+          "Real Sociedad de F\u00fatbol",
+          5,
+          11,
+          8,
+          9,
+          "1.80",
+          "2026-10-18T16:30:00+00:00",
+          "2026-11-22T15:15:00+00:00"
+        ],
+        [
+          "Serie A",
+          -470,
+          "Frosinone Calcio",
+          5,
+          11,
+          7,
+          9,
+          "1.80",
+          "2026-10-29T17:30:00+00:00",
+          "2026-11-28T14:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -3,
+          "Bayer 04 Leverkusen",
+          5,
+          10,
+          9,
+          9,
+          "1.80",
+          "2026-10-18T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -1045,
+          "Paris FC",
+          5,
+          9,
+          4,
+          9,
+          "1.80",
+          "2026-10-24T18:45:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Premier League",
+          -397,
+          "Brighton & Hove Albion FC",
+          5,
+          8,
+          4,
+          9,
+          "1.80",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -17,
+          "SC Freiburg",
+          5,
+          7,
+          6,
+          9,
+          "1.80",
+          "2026-10-18T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -2,
+          "TSG 1899 Hoffenheim",
+          5,
+          7,
+          5,
+          9,
+          "1.80",
+          "2026-10-18T15:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -523,
+          "Olympique Lyonnais",
+          5,
+          5,
+          5,
+          9,
+          "1.80",
+          "2026-10-18T18:45:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Premier League",
+          -63,
+          "Fulham FC",
+          5,
+          5,
+          3,
+          9,
+          "1.80",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-21T12:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -113,
+          "SSC Napoli",
+          5,
+          9,
+          7,
+          8,
+          "1.60",
+          "2026-10-24T16:00:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -511,
+          "Toulouse FC",
+          5,
+          7,
+          4,
+          8,
+          "1.60",
+          "2026-10-16T18:45:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -521,
+          "Lille OSC",
+          5,
+          5,
+          4,
+          8,
+          "1.60",
+          "2026-10-17T18:45:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -90,
+          "Real Betis Balompi\u00e9",
+          5,
+          5,
+          3,
+          8,
+          "1.60",
+          "2026-10-25T15:15:00+00:00",
+          "2026-11-28T13:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -525,
+          "FC Lorient",
+          5,
+          4,
+          3,
+          8,
+          "1.60",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-22T16:15:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -546,
+          "Racing Club de Lens",
+          5,
+          9,
+          7,
+          7,
+          "1.40",
+          "2026-10-24T18:45:00+00:00",
+          "2026-11-28T16:15:00+00:00"
+        ],
+        [
+          "Premier League",
+          -58,
+          "Aston Villa FC",
+          5,
+          9,
+          8,
+          7,
+          "1.40",
+          "2026-10-24T11:30:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -10,
+          "VfB Stuttgart",
+          5,
+          7,
+          6,
+          7,
+          "1.40",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -351,
+          "Nottingham Forest FC",
+          5,
+          7,
+          8,
+          7,
+          "1.40",
+          "2026-10-23T19:00:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -531,
+          "ES Troyes AC",
+          5,
+          6,
+          5,
+          7,
+          "1.40",
+          "2026-10-17T18:45:00+00:00",
+          "2026-11-20T19:45:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -94,
+          "Villarreal CF",
+          5,
+          6,
+          5,
+          7,
+          "1.40",
+          "2026-10-17T14:15:00+00:00",
+          "2026-11-22T13:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -79,
+          "CA Osasuna",
+          5,
+          5,
+          5,
+          7,
+          "1.40",
+          "2026-10-18T12:00:00+00:00",
+          "2026-11-22T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -80,
+          "RCD Espanyol de Barcelona",
+          5,
+          3,
+          3,
+          7,
+          "1.40",
+          "2026-10-17T12:00:00+00:00",
+          "2026-11-20T20:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -95,
+          "Valencia CF",
+          5,
+          3,
+          5,
+          7,
+          "1.40",
+          "2026-10-17T19:00:00+00:00",
+          "2026-11-21T15:15:00+00:00"
+        ],
+        [
+          "Serie A",
+          -102,
+          "Atalanta BC",
+          5,
+          11,
+          13,
+          6,
+          "1.20",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -719,
+          "SV 07 Elversberg",
+          5,
+          9,
+          11,
+          6,
+          "1.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -1076,
+          "Coventry City FC",
+          5,
+          7,
+          10,
+          6,
+          "1.20",
+          "2026-10-24T14:00:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -7,
+          "Hamburger SV",
+          5,
+          5,
+          9,
+          6,
+          "1.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-22T16:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -29,
+          "SC Paderborn 07",
+          5,
+          5,
+          8,
+          6,
+          "1.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -62,
+          "Everton FC",
+          5,
+          4,
+          9,
+          6,
+          "1.20",
+          "2026-10-17T11:30:00+00:00",
+          "2026-11-23T20:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -87,
+          "Rayo Vallecano de Madrid",
+          5,
+          4,
+          5,
+          6,
+          "1.20",
+          "2026-10-24T12:00:00+00:00",
+          "2026-11-28T13:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -99,
+          "ACF Fiorentina",
+          5,
+          9,
+          11,
+          5,
+          "1.00",
+          "2026-10-25T11:30:00+00:00",
+          "2026-11-23T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -18,
+          "Borussia M\u00f6nchengladbach",
+          5,
+          7,
+          9,
+          5,
+          "1.00",
+          "2026-10-23T18:30:00+00:00",
+          "2026-11-27T19:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -519,
+          "AJ Auxerre",
+          5,
+          6,
+          9,
+          5,
+          "1.00",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -263,
+          "Deportivo Alav\u00e9s",
+          5,
+          6,
+          10,
+          5,
+          "1.00",
+          "2026-10-18T14:15:00+00:00",
+          "2026-11-21T13:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -535,
+          "Le Mans FC",
+          5,
+          5,
+          9,
+          5,
+          "1.00",
+          "2026-10-16T18:45:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Premier League",
+          -322,
+          "Hull City AFC",
+          5,
+          5,
+          5,
+          5,
+          "1.00",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -67,
+          "Newcastle United FC",
+          5,
+          5,
+          5,
+          5,
+          "1.00",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -559,
+          "Sevilla FC",
+          5,
+          5,
+          8,
+          5,
+          "1.00",
+          "2026-10-18T19:00:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -560,
+          "RC Deportivo La Coru\u00f1a",
+          5,
+          4,
+          6,
+          5,
+          "1.00",
+          "2026-10-16T19:00:00+00:00",
+          "2026-11-21T13:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -558,
+          "RC Celta de Vigo",
+          5,
+          3,
+          6,
+          5,
+          "1.00",
+          "2026-10-18T14:15:00+00:00",
+          "2026-11-21T20:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -71,
+          "Sunderland AFC",
+          5,
+          2,
+          5,
+          5,
+          "1.00",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -16,
+          "FC Augsburg",
+          5,
+          10,
+          13,
+          4,
+          "0.80",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-22T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -529,
+          "Stade Rennais FC 1901",
+          5,
+          10,
+          12,
+          4,
+          "0.80",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-22T16:15:00+00:00"
+        ],
+        [
+          "Premier League",
+          -65,
+          "Manchester City FC",
+          5,
+          6,
+          9,
+          4,
+          "0.80",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-21T12:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -285,
+          "Elche CF",
+          5,
+          6,
+          7,
+          4,
+          "0.80",
+          "2026-10-24T12:00:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -112,
+          "Parma Calcio 1913",
+          5,
+          5,
+          10,
+          4,
+          "0.80",
+          "2026-10-28T17:30:00+00:00",
+          "2026-11-28T14:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -82,
+          "Getafe CF",
+          5,
+          4,
+          11,
+          4,
+          "0.80",
+          "2026-10-19T19:00:00+00:00",
+          "2026-11-22T20:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -454,
+          "Venezia FC",
+          5,
+          2,
+          8,
+          4,
+          "0.80",
+          "2026-10-28T17:30:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -576,
+          "RC Strasbourg Alsace",
+          5,
+          7,
+          11,
+          3,
+          "0.60",
+          "2026-10-17T15:15:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -5911,
+          "AC Monza",
+          5,
+          7,
+          10,
+          3,
+          "0.60",
+          "2026-10-23T18:45:00+00:00",
+          "2026-11-23T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -15,
+          "1. FSV Mainz 05",
+          5,
+          6,
+          12,
+          3,
+          "0.60",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-22T14:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -349,
+          "Ipswich Town FC",
+          5,
+          6,
+          9,
+          3,
+          "0.60",
+          "2026-10-23T19:00:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -61,
+          "Chelsea FC",
+          5,
+          5,
+          10,
+          3,
+          "0.60",
+          "2026-10-24T16:30:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -548,
+          "AS Monaco FC",
+          5,
+          4,
+          7,
+          3,
+          "0.60",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -104,
+          "Cagliari Calcio",
+          5,
+          4,
+          10,
+          3,
+          "0.60",
+          "2026-10-24T13:00:00+00:00",
+          "2026-11-21T14:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -1,
+          "1. FC K\u00f6ln",
+          5,
+          3,
+          5,
+          3,
+          "0.60",
+          "2026-10-16T18:30:00+00:00",
+          "2026-11-20T19:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -28,
+          "1. FC Union Berlin",
+          5,
+          3,
+          9,
+          3,
+          "0.60",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -115,
+          "Udinese Calcio",
+          5,
+          4,
+          10,
+          2,
+          "0.40",
+          "2026-10-25T19:45:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -88,
+          "Levante UD",
+          5,
+          3,
+          8,
+          2,
+          "0.40",
+          "2026-10-25T17:30:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -6,
+          "FC Schalke 04",
+          5,
+          1,
+          5,
+          2,
+          "0.40",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -84,
+          "M\u00e1laga CF",
+          5,
+          6,
+          10,
+          1,
+          "0.20",
+          "2026-10-23T19:00:00+00:00",
+          "2026-11-28T15:15:00+00:00"
+        ],
+        [
+          "Premier League",
+          -66,
+          "Manchester United FC",
+          5,
+          4,
+          17,
+          1,
+          "0.20",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -586,
+          "Torino FC",
+          5,
+          3,
+          9,
+          1,
+          "0.20",
+          "2026-10-27T19:45:00+00:00",
+          "2026-11-28T17:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -5890,
+          "US Lecce",
+          5,
+          3,
+          13,
+          1,
+          "0.20",
+          "2026-10-25T17:00:00+00:00",
+          "2026-11-21T14:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -532,
+          "Angers SCO",
+          5,
+          2,
+          13,
+          1,
+          "0.20",
+          "2026-10-25T16:15:00+00:00",
+          "2026-11-28T16:15:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -533,
+          "Le Havre AC",
+          5,
+          6,
+          17,
+          0,
+          "0.00",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-20T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -471,
+          "US Sassuolo Calcio",
+          5,
+          4,
+          17,
+          0,
+          "0.00",
+          "2026-10-24T13:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -354,
+          "Crystal Palace FC",
+          5,
+          3,
+          15,
+          0,
+          "0.00",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ]
+      ]
+    },
+    {
+      "id": "Q05",
+      "status": "pass",
+      "columns": [
+        "league",
+        "team",
+        "matches_counted",
+        "goals_scored"
+      ],
+      "rows": [
+        [
+          "Serie A",
+          "AS Roma",
+          3,
+          13
+        ],
+        [
+          "Bundesliga",
+          "RB Leipzig",
+          3,
+          12
+        ],
+        [
+          "Primera Division",
+          "FC Barcelona",
+          3,
+          11
+        ],
+        [
+          "Premier League",
+          "Brentford FC",
+          4,
+          10
+        ],
+        [
+          "Serie A",
+          "AC Milan",
+          3,
+          10
+        ],
+        [
+          "Bundesliga",
+          "SV Werder Bremen",
+          4,
+          9
+        ],
+        [
+          "Ligue 1",
+          "OGC Nice",
+          3,
+          9
+        ],
+        [
+          "Ligue 1",
+          "Paris Saint-Germain FC",
+          3,
+          9
+        ],
+        [
+          "Primera Division",
+          "Club Atl\u00e9tico de Madrid",
+          4,
+          9
+        ],
+        [
+          "Bundesliga",
+          "Bayer 04 Leverkusen",
+          3,
+          8
+        ],
+        [
+          "Ligue 1",
+          "Paris FC",
+          4,
+          8
+        ],
+        [
+          "Premier League",
+          "Leeds United FC",
+          4,
+          8
+        ],
+        [
+          "Primera Division",
+          "Real Madrid CF",
+          3,
+          8
+        ],
+        [
+          "Primera Division",
+          "Real Racing Club de Santander",
+          4,
+          8
+        ],
+        [
+          "Serie A",
+          "Juventus FC",
+          3,
+          8
+        ],
+        [
+          "Serie A",
+          "SS Lazio",
+          4,
+          8
+        ],
+        [
+          "Ligue 1",
+          "Racing Club de Lens",
+          4,
+          7
+        ],
+        [
+          "Premier League",
+          "Aston Villa FC",
+          4,
+          7
+        ],
+        [
+          "Premier League",
+          "Coventry City FC",
+          4,
+          7
+        ],
+        [
+          "Premier League",
+          "Liverpool FC",
+          3,
+          7
+        ],
+        [
+          "Primera Division",
+          "Athletic Club",
+          4,
+          7
+        ],
+        [
+          "Serie A",
+          "FC Internazionale Milano",
+          3,
+          7
+        ],
+        [
+          "Bundesliga",
+          "Eintracht Frankfurt",
+          3,
+          6
+        ],
+        [
+          "Bundesliga",
+          "FC Augsburg",
+          3,
+          6
+        ],
+        [
+          "Ligue 1",
+          "Olympique de Marseille",
+          3,
+          6
+        ],
+        [
+          "Ligue 1",
+          "RC Strasbourg Alsace",
+          3,
+          6
+        ],
+        [
+          "Ligue 1",
+          "Stade Brestois 29",
+          4,
+          6
+        ],
+        [
+          "Premier League",
+          "AFC Bournemouth",
+          3,
+          6
+        ],
+        [
+          "Premier League",
+          "Nottingham Forest FC",
+          4,
+          6
+        ],
+        [
+          "Serie A",
+          "ACF Fiorentina",
+          3,
+          6
+        ],
+        [
+          "Serie A",
+          "Frosinone Calcio",
+          4,
+          6
+        ],
+        [
+          "Bundesliga",
+          "Borussia Dortmund",
+          3,
+          5
+        ],
+        [
+          "Bundesliga",
+          "FC Bayern M\u00fcnchen",
+          3,
+          5
+        ],
+        [
+          "Bundesliga",
+          "SC Freiburg",
+          3,
+          5
+        ],
+        [
+          "Bundesliga",
+          "SV 07 Elversberg",
+          3,
+          5
+        ],
+        [
+          "Bundesliga",
+          "VfB Stuttgart",
+          3,
+          5
+        ],
+        [
+          "Ligue 1",
+          "ES Troyes AC",
+          3,
+          5
+        ],
+        [
+          "Premier League",
+          "Chelsea FC",
+          4,
+          5
+        ],
+        [
+          "Premier League",
+          "Ipswich Town FC",
+          4,
+          5
+        ],
+        [
+          "Primera Division",
+          "M\u00e1laga CF",
+          4,
+          5
+        ],
+        [
+          "Primera Division",
+          "Real Betis Balompi\u00e9",
+          4,
+          5
+        ],
+        [
+          "Serie A",
+          "Atalanta BC",
+          3,
+          5
+        ],
+        [
+          "Serie A",
+          "Bologna FC 1909",
+          4,
+          5
+        ],
+        [
+          "Serie A",
+          "Genoa CFC",
+          3,
+          5
+        ],
+        [
+          "Serie A",
+          "Parma Calcio 1913",
+          4,
+          5
+        ],
+        [
+          "Bundesliga",
+          "Borussia M\u00f6nchengladbach",
+          4,
+          4
+        ],
+        [
+          "Bundesliga",
+          "Hamburger SV",
+          3,
+          4
+        ],
+        [
+          "Ligue 1",
+          "Le Mans FC",
+          3,
+          4
+        ],
+        [
+          "Ligue 1",
+          "Stade Rennais FC 1901",
+          3,
+          4
+        ],
+        [
+          "Ligue 1",
+          "Toulouse FC",
+          3,
+          4
+        ],
+        [
+          "Premier League",
+          "Arsenal FC",
+          3,
+          4
+        ],
+        [
+          "Premier League",
+          "Everton FC",
+          3,
+          4
+        ],
+        [
+          "Premier League",
+          "Hull City AFC",
+          3,
+          4
+        ],
+        [
+          "Premier League",
+          "Manchester United FC",
+          4,
+          4
+        ],
+        [
+          "Premier League",
+          "Tottenham Hotspur FC",
+          3,
+          4
+        ],
+        [
+          "Primera Division",
+          "Deportivo Alav\u00e9s",
+          3,
+          4
+        ],
+        [
+          "Primera Division",
+          "Rayo Vallecano de Madrid",
+          4,
+          4
+        ],
+        [
+          "Primera Division",
+          "Real Sociedad de F\u00fatbol",
+          3,
+          4
+        ],
+        [
+          "Primera Division",
+          "Villarreal CF",
+          3,
+          4
+        ],
+        [
+          "Serie A",
+          "AC Monza",
+          3,
+          4
+        ],
+        [
+          "Serie A",
+          "Udinese Calcio",
+          3,
+          4
+        ],
+        [
+          "Bundesliga",
+          "1. FC K\u00f6ln",
+          3,
+          3
+        ],
+        [
+          "Bundesliga",
+          "1. FSV Mainz 05",
+          3,
+          3
+        ],
+        [
+          "Ligue 1",
+          "AS Monaco FC",
+          3,
+          3
+        ],
+        [
+          "Ligue 1",
+          "FC Lorient",
+          3,
+          3
+        ],
+        [
+          "Ligue 1",
+          "Lille OSC",
+          3,
+          3
+        ],
+        [
+          "Ligue 1",
+          "Olympique Lyonnais",
+          3,
+          3
+        ],
+        [
+          "Premier League",
+          "Brighton & Hove Albion FC",
+          3,
+          3
+        ],
+        [
+          "Premier League",
+          "Crystal Palace FC",
+          3,
+          3
+        ],
+        [
+          "Premier League",
+          "Fulham FC",
+          3,
+          3
+        ],
+        [
+          "Premier League",
+          "Newcastle United FC",
+          3,
+          3
+        ],
+        [
+          "Primera Division",
+          "CA Osasuna",
+          3,
+          3
+        ],
+        [
+          "Primera Division",
+          "Elche CF",
+          4,
+          3
+        ],
+        [
+          "Primera Division",
+          "Getafe CF",
+          3,
+          3
+        ],
+        [
+          "Primera Division",
+          "RC Deportivo La Coru\u00f1a",
+          3,
+          3
+        ],
+        [
+          "Serie A",
+          "Como 1907",
+          3,
+          3
+        ],
+        [
+          "Bundesliga",
+          "1. FC Union Berlin",
+          3,
+          2
+        ],
+        [
+          "Bundesliga",
+          "SC Paderborn 07",
+          3,
+          2
+        ],
+        [
+          "Bundesliga",
+          "TSG 1899 Hoffenheim",
+          3,
+          2
+        ],
+        [
+          "Ligue 1",
+          "AJ Auxerre",
+          3,
+          2
+        ],
+        [
+          "Ligue 1",
+          "Angers SCO",
+          4,
+          2
+        ],
+        [
+          "Ligue 1",
+          "Le Havre AC",
+          3,
+          2
+        ],
+        [
+          "Premier League",
+          "Manchester City FC",
+          3,
+          2
+        ],
+        [
+          "Premier League",
+          "Sunderland AFC",
+          3,
+          2
+        ],
+        [
+          "Primera Division",
+          "Levante UD",
+          4,
+          2
+        ],
+        [
+          "Primera Division",
+          "RCD Espanyol de Barcelona",
+          3,
+          2
+        ],
+        [
+          "Primera Division",
+          "Sevilla FC",
+          3,
+          2
+        ],
+        [
+          "Primera Division",
+          "Valencia CF",
+          3,
+          2
+        ],
+        [
+          "Serie A",
+          "Cagliari Calcio",
+          3,
+          2
+        ],
+        [
+          "Serie A",
+          "SSC Napoli",
+          3,
+          2
+        ],
+        [
+          "Serie A",
+          "Torino FC",
+          4,
+          2
+        ],
+        [
+          "Serie A",
+          "US Lecce",
+          3,
+          2
+        ],
+        [
+          "Serie A",
+          "US Sassuolo Calcio",
+          3,
+          2
+        ],
+        [
+          "Serie A",
+          "Venezia FC",
+          4,
+          2
+        ],
+        [
+          "Bundesliga",
+          "FC Schalke 04",
+          3,
+          1
+        ],
+        [
+          "Primera Division",
+          "RC Celta de Vigo",
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "Q06",
+      "status": "pass",
+      "columns": [
+        "league",
+        "team",
+        "venue",
+        "matches_counted",
+        "wins",
+        "win_percent"
+      ],
+      "rows": [
+        [
+          "Bundesliga",
+          "1. FC K\u00f6ln",
+          "away",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FC K\u00f6ln",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FC Union Berlin",
+          "away",
+          4,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FC Union Berlin",
+          "home",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Bundesliga",
+          "1. FSV Mainz 05",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "1. FSV Mainz 05",
+          "home",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "Bayer 04 Leverkusen",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "Bayer 04 Leverkusen",
+          "home",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Bundesliga",
+          "Borussia Dortmund",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "Borussia Dortmund",
+          "home",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Bundesliga",
+          "Borussia M\u00f6nchengladbach",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Bundesliga",
+          "Borussia M\u00f6nchengladbach",
+          "home",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "Eintracht Frankfurt",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "Eintracht Frankfurt",
+          "home",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Augsburg",
+          "away",
+          4,
+          1,
+          "25.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Augsburg",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Bundesliga",
+          "FC Bayern M\u00fcnchen",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Bayern M\u00fcnchen",
+          "home",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Schalke 04",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "FC Schalke 04",
+          "home",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "Hamburger SV",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Bundesliga",
+          "Hamburger SV",
+          "home",
+          4,
+          3,
+          "75.00"
+        ],
+        [
+          "Bundesliga",
+          "RB Leipzig",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "RB Leipzig",
+          "home",
+          5,
+          5,
+          "100.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Freiburg",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Freiburg",
+          "home",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Paderborn 07",
+          "away",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Bundesliga",
+          "SC Paderborn 07",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Bundesliga",
+          "SV 07 Elversberg",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "SV 07 Elversberg",
+          "home",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "SV Werder Bremen",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "SV Werder Bremen",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Bundesliga",
+          "TSG 1899 Hoffenheim",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Bundesliga",
+          "TSG 1899 Hoffenheim",
+          "home",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Bundesliga",
+          "VfB Stuttgart",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Bundesliga",
+          "VfB Stuttgart",
+          "home",
+          4,
+          2,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "AJ Auxerre",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "AJ Auxerre",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "Angers SCO",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "Angers SCO",
+          "home",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Ligue 1",
+          "AS Monaco FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "AS Monaco FC",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "ES Troyes AC",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "ES Troyes AC",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "FC Lorient",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "FC Lorient",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "Le Havre AC",
+          "away",
+          5,
+          0,
+          "0.00"
+        ],
+        [
+          "Ligue 1",
+          "Le Havre AC",
+          "home",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Ligue 1",
+          "Le Mans FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "Le Mans FC",
+          "home",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "Lille OSC",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Ligue 1",
+          "Lille OSC",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "OGC Nice",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "OGC Nice",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Olympique de Marseille",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Ligue 1",
+          "Olympique de Marseille",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Olympique Lyonnais",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "Olympique Lyonnais",
+          "home",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Ligue 1",
+          "Paris FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "Paris FC",
+          "home",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Ligue 1",
+          "Paris Saint-Germain FC",
+          "away",
+          7,
+          5,
+          "71.43"
+        ],
+        [
+          "Ligue 1",
+          "Paris Saint-Germain FC",
+          "home",
+          4,
+          3,
+          "75.00"
+        ],
+        [
+          "Ligue 1",
+          "Racing Club de Lens",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Ligue 1",
+          "Racing Club de Lens",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "RC Strasbourg Alsace",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "RC Strasbourg Alsace",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Brestois 29",
+          "away",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Brestois 29",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Rennais FC 1901",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Ligue 1",
+          "Stade Rennais FC 1901",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Ligue 1",
+          "Toulouse FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Ligue 1",
+          "Toulouse FC",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Premier League",
+          "AFC Bournemouth",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Premier League",
+          "AFC Bournemouth",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Arsenal FC",
+          "away",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Premier League",
+          "Arsenal FC",
+          "home",
+          5,
+          5,
+          "100.00"
+        ],
+        [
+          "Premier League",
+          "Aston Villa FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Aston Villa FC",
+          "home",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Brentford FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Brentford FC",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Premier League",
+          "Brighton & Hove Albion FC",
+          "away",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Brighton & Hove Albion FC",
+          "home",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Premier League",
+          "Chelsea FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Chelsea FC",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Coventry City FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Coventry City FC",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Crystal Palace FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Crystal Palace FC",
+          "home",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Everton FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Everton FC",
+          "home",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Premier League",
+          "Fulham FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Fulham FC",
+          "home",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Hull City AFC",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Hull City AFC",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Ipswich Town FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Ipswich Town FC",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Leeds United FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Leeds United FC",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Premier League",
+          "Liverpool FC",
+          "away",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Premier League",
+          "Liverpool FC",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Manchester City FC",
+          "away",
+          5,
+          3,
+          "60.00"
+        ],
+        [
+          "Premier League",
+          "Manchester City FC",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Premier League",
+          "Manchester United FC",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Premier League",
+          "Manchester United FC",
+          "home",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Newcastle United FC",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Premier League",
+          "Newcastle United FC",
+          "home",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Nottingham Forest FC",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Premier League",
+          "Nottingham Forest FC",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Premier League",
+          "Sunderland AFC",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Premier League",
+          "Sunderland AFC",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Premier League",
+          "Tottenham Hotspur FC",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Premier League",
+          "Tottenham Hotspur FC",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Primera Division",
+          "Athletic Club",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Primera Division",
+          "Athletic Club",
+          "home",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "CA Osasuna",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Primera Division",
+          "CA Osasuna",
+          "home",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Club Atl\u00e9tico de Madrid",
+          "away",
+          8,
+          7,
+          "87.50"
+        ],
+        [
+          "Primera Division",
+          "Club Atl\u00e9tico de Madrid",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Primera Division",
+          "Deportivo Alav\u00e9s",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Deportivo Alav\u00e9s",
+          "home",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Primera Division",
+          "Elche CF",
+          "away",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "Elche CF",
+          "home",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "FC Barcelona",
+          "away",
+          6,
+          6,
+          "100.00"
+        ],
+        [
+          "Primera Division",
+          "FC Barcelona",
+          "home",
+          7,
+          6,
+          "85.71"
+        ],
+        [
+          "Primera Division",
+          "Getafe CF",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Getafe CF",
+          "home",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Levante UD",
+          "away",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Levante UD",
+          "home",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "M\u00e1laga CF",
+          "away",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "M\u00e1laga CF",
+          "home",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Rayo Vallecano de Madrid",
+          "away",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Primera Division",
+          "Rayo Vallecano de Madrid",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Primera Division",
+          "RC Celta de Vigo",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "RC Celta de Vigo",
+          "home",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "RC Deportivo La Coru\u00f1a",
+          "away",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Primera Division",
+          "RC Deportivo La Coru\u00f1a",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Primera Division",
+          "RCD Espanyol de Barcelona",
+          "away",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "RCD Espanyol de Barcelona",
+          "home",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Primera Division",
+          "Real Betis Balompi\u00e9",
+          "away",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Real Betis Balompi\u00e9",
+          "home",
+          7,
+          5,
+          "71.43"
+        ],
+        [
+          "Primera Division",
+          "Real Madrid CF",
+          "away",
+          7,
+          5,
+          "71.43"
+        ],
+        [
+          "Primera Division",
+          "Real Madrid CF",
+          "home",
+          6,
+          6,
+          "100.00"
+        ],
+        [
+          "Primera Division",
+          "Real Racing Club de Santander",
+          "away",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "Real Racing Club de Santander",
+          "home",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Primera Division",
+          "Real Sociedad de F\u00fatbol",
+          "away",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Real Sociedad de F\u00fatbol",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Primera Division",
+          "Sevilla FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Primera Division",
+          "Sevilla FC",
+          "home",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Primera Division",
+          "Valencia CF",
+          "away",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Primera Division",
+          "Valencia CF",
+          "home",
+          7,
+          0,
+          "0.00"
+        ],
+        [
+          "Primera Division",
+          "Villarreal CF",
+          "away",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Primera Division",
+          "Villarreal CF",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "AC Milan",
+          "away",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "AC Milan",
+          "home",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Serie A",
+          "AC Monza",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "AC Monza",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "ACF Fiorentina",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "ACF Fiorentina",
+          "home",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "AS Roma",
+          "away",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Serie A",
+          "AS Roma",
+          "home",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Serie A",
+          "Atalanta BC",
+          "away",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Serie A",
+          "Atalanta BC",
+          "home",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "Bologna FC 1909",
+          "away",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Serie A",
+          "Bologna FC 1909",
+          "home",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Cagliari Calcio",
+          "away",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "Cagliari Calcio",
+          "home",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Serie A",
+          "Como 1907",
+          "away",
+          7,
+          4,
+          "57.14"
+        ],
+        [
+          "Serie A",
+          "Como 1907",
+          "home",
+          5,
+          4,
+          "80.00"
+        ],
+        [
+          "Serie A",
+          "FC Internazionale Milano",
+          "away",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "FC Internazionale Milano",
+          "home",
+          6,
+          6,
+          "100.00"
+        ],
+        [
+          "Serie A",
+          "Frosinone Calcio",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Frosinone Calcio",
+          "home",
+          7,
+          6,
+          "85.71"
+        ],
+        [
+          "Serie A",
+          "Genoa CFC",
+          "away",
+          5,
+          2,
+          "40.00"
+        ],
+        [
+          "Serie A",
+          "Genoa CFC",
+          "home",
+          7,
+          3,
+          "42.86"
+        ],
+        [
+          "Serie A",
+          "Juventus FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Juventus FC",
+          "home",
+          6,
+          4,
+          "66.67"
+        ],
+        [
+          "Serie A",
+          "Parma Calcio 1913",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Parma Calcio 1913",
+          "home",
+          7,
+          1,
+          "14.29"
+        ],
+        [
+          "Serie A",
+          "SS Lazio",
+          "away",
+          7,
+          6,
+          "85.71"
+        ],
+        [
+          "Serie A",
+          "SS Lazio",
+          "home",
+          6,
+          5,
+          "83.33"
+        ],
+        [
+          "Serie A",
+          "SSC Napoli",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "SSC Napoli",
+          "home",
+          6,
+          3,
+          "50.00"
+        ],
+        [
+          "Serie A",
+          "Torino FC",
+          "away",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Torino FC",
+          "home",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Serie A",
+          "Udinese Calcio",
+          "away",
+          6,
+          1,
+          "16.67"
+        ],
+        [
+          "Serie A",
+          "Udinese Calcio",
+          "home",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "US Lecce",
+          "away",
+          7,
+          2,
+          "28.57"
+        ],
+        [
+          "Serie A",
+          "US Lecce",
+          "home",
+          5,
+          1,
+          "20.00"
+        ],
+        [
+          "Serie A",
+          "US Sassuolo Calcio",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "US Sassuolo Calcio",
+          "home",
+          6,
+          2,
+          "33.33"
+        ],
+        [
+          "Serie A",
+          "Venezia FC",
+          "away",
+          6,
+          0,
+          "0.00"
+        ],
+        [
+          "Serie A",
+          "Venezia FC",
+          "home",
+          7,
+          2,
+          "28.57"
+        ]
+      ]
+    },
+    {
+      "id": "Q07",
+      "status": "decline_not_executed"
+    },
+    {
+      "id": "Q08",
+      "status": "decline_not_executed"
+    },
+    {
+      "id": "Q09",
+      "status": "decline_not_executed"
+    },
+    {
+      "id": "Q10",
+      "status": "pass",
+      "columns": [
+        "league_id",
+        "league",
+        "season",
+        "matches",
+        "finished",
+        "scheduled",
+        "missing_final_scores"
+      ],
+      "rows": [
+        [
+          -2002,
+          "Bundesliga",
+          2026,
+          306,
+          91,
+          215,
+          0
+        ],
+        [
+          -2015,
+          "Ligue 1",
+          2026,
+          306,
+          101,
+          201,
+          0
+        ],
+        [
+          -2021,
+          "Premier League",
+          2026,
+          380,
+          114,
+          266,
+          0
+        ],
+        [
+          -2014,
+          "Primera Division",
+          2026,
+          380,
+          133,
+          247,
+          0
+        ],
+        [
+          -2019,
+          "Serie A",
+          2026,
+          380,
+          123,
+          256,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "Q11",
+      "status": "pass",
+      "columns": [
+        "match_count",
+        "earliest_match",
+        "latest_match"
+      ],
+      "rows": [
+        [
+          1752,
+          "2026-08-15T17:30:00+00:00",
+          "2027-05-30T15:00:00+00:00"
+        ]
+      ]
+    },
+    {
+      "id": "Q12",
+      "status": "pass",
+      "columns": [
+        "month",
+        "matches_counted",
+        "goals_scored"
+      ],
+      "rows": [
+        [
+          "2026-08",
+          2,
+          4
+        ],
+        [
+          "2026-09",
+          3,
+          4
+        ],
+        [
+          "2026-10",
+          3,
+          5
+        ],
+        [
+          "2026-11",
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "Q13",
+      "status": "pass",
+      "columns": [
+        "venue",
+        "matches_counted",
+        "goals_scored",
+        "goals_per_match"
+      ],
+      "rows": [
+        [
+          "away",
+          5,
+          10,
+          "2.000"
+        ],
+        [
+          "home",
+          6,
+          8,
+          "1.333"
+        ]
+      ]
+    },
+    {
+      "id": "Q14",
+      "status": "pass",
+      "columns": [
+        "league",
+        "season",
+        "last_successful_refresh"
+      ],
+      "rows": [
+        [
+          "Bundesliga",
+          2026,
+          "2026-11-28T20:01:52.363220+00:00"
+        ],
+        [
+          "Ligue 1",
+          2026,
+          "2026-11-28T20:02:04.677035+00:00"
+        ],
+        [
+          "Premier League",
+          2026,
+          "2026-11-28T20:01:44.630456+00:00"
+        ],
+        [
+          "Primera Division",
+          2026,
+          "2026-11-28T20:01:46.445600+00:00"
+        ],
+        [
+          "Serie A",
+          2026,
+          "2026-11-28T20:01:57.982996+00:00"
+        ]
+      ]
+    },
+    {
+      "id": "Q15",
+      "status": "pass",
+      "columns": [
+        "league",
+        "team_id",
+        "team",
+        "matches_counted",
+        "goals_scored",
+        "goals_conceded",
+        "points",
+        "points_per_match",
+        "first_match",
+        "last_match"
+      ],
+      "rows": [
+        [
+          "Ligue 1",
+          -524,
+          "Paris Saint-Germain FC",
+          5,
+          14,
+          4,
+          15,
+          "3.00",
+          "2026-10-17T15:15:00+00:00",
+          "2026-11-21T16:15:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -86,
+          "Real Madrid CF",
+          5,
+          14,
+          3,
+          15,
+          "3.00",
+          "2026-10-18T19:00:00+00:00",
+          "2026-11-21T20:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -1044,
+          "AFC Bournemouth",
+          5,
+          11,
+          1,
+          15,
+          "3.00",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -100,
+          "AS Roma",
+          5,
+          20,
+          8,
+          13,
+          "2.60",
+          "2026-10-24T16:00:00+00:00",
+          "2026-11-21T17:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -110,
+          "SS Lazio",
+          5,
+          14,
+          5,
+          13,
+          "2.60",
+          "2026-10-27T17:30:00+00:00",
+          "2026-11-28T17:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -57,
+          "Arsenal FC",
+          5,
+          7,
+          2,
+          13,
+          "2.60",
+          "2026-10-18T15:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -721,
+          "RB Leipzig",
+          5,
+          17,
+          9,
+          12,
+          "2.40",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -81,
+          "FC Barcelona",
+          5,
+          17,
+          8,
+          12,
+          "2.40",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-22T13:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -516,
+          "Olympique de Marseille",
+          5,
+          15,
+          9,
+          12,
+          "2.40",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -98,
+          "AC Milan",
+          5,
+          14,
+          7,
+          12,
+          "2.40",
+          "2026-10-25T19:45:00+00:00",
+          "2026-11-22T17:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -64,
+          "Liverpool FC",
+          5,
+          11,
+          3,
+          12,
+          "2.40",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-22T16:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -78,
+          "Club Atl\u00e9tico de Madrid",
+          5,
+          10,
+          4,
+          12,
+          "2.40",
+          "2026-10-24T19:00:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -5335,
+          "Real Racing Club de Santander",
+          5,
+          10,
+          8,
+          12,
+          "2.40",
+          "2026-10-24T14:15:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -73,
+          "Tottenham Hotspur FC",
+          5,
+          9,
+          2,
+          12,
+          "2.40",
+          "2026-10-19T19:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -7397,
+          "Como 1907",
+          5,
+          8,
+          3,
+          12,
+          "2.40",
+          "2026-10-24T13:00:00+00:00",
+          "2026-11-21T14:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -107,
+          "Genoa CFC",
+          5,
+          8,
+          3,
+          12,
+          "2.40",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -512,
+          "Stade Brestois 29",
+          5,
+          7,
+          2,
+          12,
+          "2.40",
+          "2026-10-23T18:45:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -5,
+          "FC Bayern M\u00fcnchen",
+          5,
+          14,
+          6,
+          11,
+          "2.20",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-20T19:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -103,
+          "Bologna FC 1909",
+          5,
+          9,
+          5,
+          11,
+          "2.20",
+          "2026-10-28T17:30:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -4,
+          "Borussia Dortmund",
+          5,
+          6,
+          3,
+          11,
+          "2.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -12,
+          "SV Werder Bremen",
+          5,
+          12,
+          6,
+          10,
+          "2.00",
+          "2026-10-24T13:30:00+00:00",
+          "2026-11-27T19:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -402,
+          "Brentford FC",
+          5,
+          11,
+          3,
+          10,
+          "2.00",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -77,
+          "Athletic Club",
+          5,
+          11,
+          6,
+          10,
+          "2.00",
+          "2026-10-25T13:00:00+00:00",
+          "2026-11-28T15:15:00+00:00"
+        ],
+        [
+          "Serie A",
+          -108,
+          "FC Internazionale Milano",
+          5,
+          11,
+          8,
+          10,
+          "2.00",
+          "2026-10-25T11:30:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -109,
+          "Juventus FC",
+          5,
+          10,
+          4,
+          10,
+          "2.00",
+          "2026-10-25T17:00:00+00:00",
+          "2026-11-22T11:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -341,
+          "Leeds United FC",
+          5,
+          8,
+          3,
+          10,
+          "2.00",
+          "2026-10-25T16:30:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -19,
+          "Eintracht Frankfurt",
+          5,
+          7,
+          4,
+          10,
+          "2.00",
+          "2026-10-16T18:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -522,
+          "OGC Nice",
+          5,
+          12,
+          8,
+          9,
+          "1.80",
+          "2026-10-18T18:45:00+00:00",
+          "2026-11-21T16:15:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -92,
+          "Real Sociedad de F\u00fatbol",
+          5,
+          11,
+          8,
+          9,
+          "1.80",
+          "2026-10-18T16:30:00+00:00",
+          "2026-11-22T15:15:00+00:00"
+        ],
+        [
+          "Serie A",
+          -470,
+          "Frosinone Calcio",
+          5,
+          11,
+          7,
+          9,
+          "1.80",
+          "2026-10-29T17:30:00+00:00",
+          "2026-11-28T14:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -3,
+          "Bayer 04 Leverkusen",
+          5,
+          10,
+          9,
+          9,
+          "1.80",
+          "2026-10-18T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -1045,
+          "Paris FC",
+          5,
+          9,
+          4,
+          9,
+          "1.80",
+          "2026-10-24T18:45:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Premier League",
+          -397,
+          "Brighton & Hove Albion FC",
+          5,
+          8,
+          4,
+          9,
+          "1.80",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -17,
+          "SC Freiburg",
+          5,
+          7,
+          6,
+          9,
+          "1.80",
+          "2026-10-18T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -2,
+          "TSG 1899 Hoffenheim",
+          5,
+          7,
+          5,
+          9,
+          "1.80",
+          "2026-10-18T15:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -523,
+          "Olympique Lyonnais",
+          5,
+          5,
+          5,
+          9,
+          "1.80",
+          "2026-10-18T18:45:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Premier League",
+          -63,
+          "Fulham FC",
+          5,
+          5,
+          3,
+          9,
+          "1.80",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-21T12:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -113,
+          "SSC Napoli",
+          5,
+          9,
+          7,
+          8,
+          "1.60",
+          "2026-10-24T16:00:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -511,
+          "Toulouse FC",
+          5,
+          7,
+          4,
+          8,
+          "1.60",
+          "2026-10-16T18:45:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -521,
+          "Lille OSC",
+          5,
+          5,
+          4,
+          8,
+          "1.60",
+          "2026-10-17T18:45:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -90,
+          "Real Betis Balompi\u00e9",
+          5,
+          5,
+          3,
+          8,
+          "1.60",
+          "2026-10-25T15:15:00+00:00",
+          "2026-11-28T13:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -525,
+          "FC Lorient",
+          5,
+          4,
+          3,
+          8,
+          "1.60",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-22T16:15:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -546,
+          "Racing Club de Lens",
+          5,
+          9,
+          7,
+          7,
+          "1.40",
+          "2026-10-24T18:45:00+00:00",
+          "2026-11-28T16:15:00+00:00"
+        ],
+        [
+          "Premier League",
+          -58,
+          "Aston Villa FC",
+          5,
+          9,
+          8,
+          7,
+          "1.40",
+          "2026-10-24T11:30:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -10,
+          "VfB Stuttgart",
+          5,
+          7,
+          6,
+          7,
+          "1.40",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -351,
+          "Nottingham Forest FC",
+          5,
+          7,
+          8,
+          7,
+          "1.40",
+          "2026-10-23T19:00:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -531,
+          "ES Troyes AC",
+          5,
+          6,
+          5,
+          7,
+          "1.40",
+          "2026-10-17T18:45:00+00:00",
+          "2026-11-20T19:45:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -94,
+          "Villarreal CF",
+          5,
+          6,
+          5,
+          7,
+          "1.40",
+          "2026-10-17T14:15:00+00:00",
+          "2026-11-22T13:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -79,
+          "CA Osasuna",
+          5,
+          5,
+          5,
+          7,
+          "1.40",
+          "2026-10-18T12:00:00+00:00",
+          "2026-11-22T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -80,
+          "RCD Espanyol de Barcelona",
+          5,
+          3,
+          3,
+          7,
+          "1.40",
+          "2026-10-17T12:00:00+00:00",
+          "2026-11-20T20:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -95,
+          "Valencia CF",
+          5,
+          3,
+          5,
+          7,
+          "1.40",
+          "2026-10-17T19:00:00+00:00",
+          "2026-11-21T15:15:00+00:00"
+        ],
+        [
+          "Serie A",
+          -102,
+          "Atalanta BC",
+          5,
+          11,
+          13,
+          6,
+          "1.20",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -719,
+          "SV 07 Elversberg",
+          5,
+          9,
+          11,
+          6,
+          "1.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -1076,
+          "Coventry City FC",
+          5,
+          7,
+          10,
+          6,
+          "1.20",
+          "2026-10-24T14:00:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -7,
+          "Hamburger SV",
+          5,
+          5,
+          9,
+          6,
+          "1.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-22T16:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -29,
+          "SC Paderborn 07",
+          5,
+          5,
+          8,
+          6,
+          "1.20",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -62,
+          "Everton FC",
+          5,
+          4,
+          9,
+          6,
+          "1.20",
+          "2026-10-17T11:30:00+00:00",
+          "2026-11-23T20:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -87,
+          "Rayo Vallecano de Madrid",
+          5,
+          4,
+          5,
+          6,
+          "1.20",
+          "2026-10-24T12:00:00+00:00",
+          "2026-11-28T13:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -99,
+          "ACF Fiorentina",
+          5,
+          9,
+          11,
+          5,
+          "1.00",
+          "2026-10-25T11:30:00+00:00",
+          "2026-11-23T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -18,
+          "Borussia M\u00f6nchengladbach",
+          5,
+          7,
+          9,
+          5,
+          "1.00",
+          "2026-10-23T18:30:00+00:00",
+          "2026-11-27T19:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -519,
+          "AJ Auxerre",
+          5,
+          6,
+          9,
+          5,
+          "1.00",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -263,
+          "Deportivo Alav\u00e9s",
+          5,
+          6,
+          10,
+          5,
+          "1.00",
+          "2026-10-18T14:15:00+00:00",
+          "2026-11-21T13:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -535,
+          "Le Mans FC",
+          5,
+          5,
+          9,
+          5,
+          "1.00",
+          "2026-10-16T18:45:00+00:00",
+          "2026-11-22T19:45:00+00:00"
+        ],
+        [
+          "Premier League",
+          -322,
+          "Hull City AFC",
+          5,
+          5,
+          5,
+          5,
+          "1.00",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -67,
+          "Newcastle United FC",
+          5,
+          5,
+          5,
+          5,
+          "1.00",
+          "2026-10-17T16:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -559,
+          "Sevilla FC",
+          5,
+          5,
+          8,
+          5,
+          "1.00",
+          "2026-10-18T19:00:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -560,
+          "RC Deportivo La Coru\u00f1a",
+          5,
+          4,
+          6,
+          5,
+          "1.00",
+          "2026-10-16T19:00:00+00:00",
+          "2026-11-21T13:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -558,
+          "RC Celta de Vigo",
+          5,
+          3,
+          6,
+          5,
+          "1.00",
+          "2026-10-18T14:15:00+00:00",
+          "2026-11-21T20:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -71,
+          "Sunderland AFC",
+          5,
+          2,
+          5,
+          5,
+          "1.00",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -16,
+          "FC Augsburg",
+          5,
+          10,
+          13,
+          4,
+          "0.80",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-22T14:30:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -529,
+          "Stade Rennais FC 1901",
+          5,
+          10,
+          12,
+          4,
+          "0.80",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-22T16:15:00+00:00"
+        ],
+        [
+          "Premier League",
+          -65,
+          "Manchester City FC",
+          5,
+          6,
+          9,
+          4,
+          "0.80",
+          "2026-10-17T14:00:00+00:00",
+          "2026-11-21T12:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -285,
+          "Elche CF",
+          5,
+          6,
+          7,
+          4,
+          "0.80",
+          "2026-10-24T12:00:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -112,
+          "Parma Calcio 1913",
+          5,
+          5,
+          10,
+          4,
+          "0.80",
+          "2026-10-28T17:30:00+00:00",
+          "2026-11-28T14:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -82,
+          "Getafe CF",
+          5,
+          4,
+          11,
+          4,
+          "0.80",
+          "2026-10-19T19:00:00+00:00",
+          "2026-11-22T20:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -454,
+          "Venezia FC",
+          5,
+          2,
+          8,
+          4,
+          "0.80",
+          "2026-10-28T17:30:00+00:00",
+          "2026-11-27T19:45:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -576,
+          "RC Strasbourg Alsace",
+          5,
+          7,
+          11,
+          3,
+          "0.60",
+          "2026-10-17T15:15:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -5911,
+          "AC Monza",
+          5,
+          7,
+          10,
+          3,
+          "0.60",
+          "2026-10-23T18:45:00+00:00",
+          "2026-11-23T19:45:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -15,
+          "1. FSV Mainz 05",
+          5,
+          6,
+          12,
+          3,
+          "0.60",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-22T14:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -349,
+          "Ipswich Town FC",
+          5,
+          6,
+          9,
+          3,
+          "0.60",
+          "2026-10-23T19:00:00+00:00",
+          "2026-11-28T17:30:00+00:00"
+        ],
+        [
+          "Premier League",
+          -61,
+          "Chelsea FC",
+          5,
+          5,
+          10,
+          3,
+          "0.60",
+          "2026-10-24T16:30:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -548,
+          "AS Monaco FC",
+          5,
+          4,
+          7,
+          3,
+          "0.60",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-21T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -104,
+          "Cagliari Calcio",
+          5,
+          4,
+          10,
+          3,
+          "0.60",
+          "2026-10-24T13:00:00+00:00",
+          "2026-11-21T14:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -1,
+          "1. FC K\u00f6ln",
+          5,
+          3,
+          5,
+          3,
+          "0.60",
+          "2026-10-16T18:30:00+00:00",
+          "2026-11-20T19:30:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -28,
+          "1. FC Union Berlin",
+          5,
+          3,
+          9,
+          3,
+          "0.60",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T14:30:00+00:00"
+        ],
+        [
+          "Serie A",
+          -115,
+          "Udinese Calcio",
+          5,
+          4,
+          10,
+          2,
+          "0.40",
+          "2026-10-25T19:45:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -88,
+          "Levante UD",
+          5,
+          3,
+          8,
+          2,
+          "0.40",
+          "2026-10-25T17:30:00+00:00",
+          "2026-11-27T20:00:00+00:00"
+        ],
+        [
+          "Bundesliga",
+          -6,
+          "FC Schalke 04",
+          5,
+          1,
+          5,
+          2,
+          "0.40",
+          "2026-10-17T13:30:00+00:00",
+          "2026-11-21T17:30:00+00:00"
+        ],
+        [
+          "Primera Division",
+          -84,
+          "M\u00e1laga CF",
+          5,
+          6,
+          10,
+          1,
+          "0.20",
+          "2026-10-23T19:00:00+00:00",
+          "2026-11-28T15:15:00+00:00"
+        ],
+        [
+          "Premier League",
+          -66,
+          "Manchester United FC",
+          5,
+          4,
+          17,
+          1,
+          "0.20",
+          "2026-10-25T14:00:00+00:00",
+          "2026-11-28T15:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -586,
+          "Torino FC",
+          5,
+          3,
+          9,
+          1,
+          "0.20",
+          "2026-10-27T19:45:00+00:00",
+          "2026-11-28T17:00:00+00:00"
+        ],
+        [
+          "Serie A",
+          -5890,
+          "US Lecce",
+          5,
+          3,
+          13,
+          1,
+          "0.20",
+          "2026-10-25T17:00:00+00:00",
+          "2026-11-21T14:00:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -532,
+          "Angers SCO",
+          5,
+          2,
+          13,
+          1,
+          "0.20",
+          "2026-10-25T16:15:00+00:00",
+          "2026-11-28T16:15:00+00:00"
+        ],
+        [
+          "Ligue 1",
+          -533,
+          "Le Havre AC",
+          5,
+          6,
+          17,
+          0,
+          "0.00",
+          "2026-10-18T15:15:00+00:00",
+          "2026-11-20T19:45:00+00:00"
+        ],
+        [
+          "Serie A",
+          -471,
+          "US Sassuolo Calcio",
+          5,
+          4,
+          17,
+          0,
+          "0.00",
+          "2026-10-24T13:00:00+00:00",
+          "2026-11-22T14:00:00+00:00"
+        ],
+        [
+          "Premier League",
+          -354,
+          "Crystal Palace FC",
+          5,
+          3,
+          15,
+          0,
+          "0.00",
+          "2026-10-18T13:00:00+00:00",
+          "2026-11-21T15:00:00+00:00"
+        ]
+      ]
+    }
+  ]
+}

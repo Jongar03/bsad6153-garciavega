@@ -1,4 +1,18 @@
-# BSAD 6153 Project: Exportation 1
+# BSAD 6153 Project: Football 2026/27
+
+## Default website and assignment data
+
+The website and `db/queries.sql` / `evals/golden_questions.csv` now use only
+football-data.org matches from **2026/27**, across all five leagues. The shared
+SQL scope is in `football_queries.py`; season 2026 is the season starting year.
+The website provides results, upcoming fixtures, league filters and last-five-game
+form. Freshness uses each current league's checkpoint, not historical sync runs.
+Finished-match metrics exclude missing scores and show sample sizes.
+
+Earlier work is preserved in `db/queries_historical.sql` and
+`evals/golden_questions_historical.csv`. Old evaluation results are historical
+evidence; use `evals/results/current_2026_27_baseline.json` for the new questions.
+See `docs/current_season_defaults.md` for scope and validation.
 
 ## Current sync: five leagues from football-data.org
 
@@ -43,7 +57,7 @@ References: [GitHub workflow events](https://docs.github.com/en/actions/referenc
 **My decision:** Which team should I bet on before kickoff, based on historical statistics and available bookmaker odds?
 **Website:** &lt;your domain, from Week 4&gt;
 
-**Data source:** API-Football (API-Sports), covering the Premier League, La Liga, Bundesliga, Serie A, and Ligue 1. The key is stored locally in `.env` and excluded from Git.
+**Data source:** football-data.org, covering the Premier League, La Liga, Bundesliga, Serie A, and Ligue 1 for 2026/27. The key is stored locally in `.env` and excluded from Git.
 **Week 1 status:** Python 3.12 virtual environment created, requirements installed, and `scripts/check_setup.py` passes. API-Football authentication and the five-league catalogue returned HTTP 200. Season access, match statistics, and odds need separate validation. No database has been created yet.
 
 This repository is one complete AI system, built over eight weeks: a real API, synced on a schedule into a
@@ -136,7 +150,7 @@ every command before you approve it, and keep auto-approve off.
 
 ---
 
-## Project proposal (Week 1)
+## Historical project proposal (Week 1; current scope is above)
 
 This project will analyze pre-match home, draw, and away outcomes across England's Premier League, Spain's La Liga, Germany's Bundesliga, Italy's Serie A, and France's Ligue 1. The decision is whether a match outcome offers potential value at the available bookmaker odds, including a no-bet option when the evidence is insufficient.
 
@@ -148,32 +162,32 @@ An initial model will estimate home/draw/away probabilities and compare them wit
 
 A future AI assistant could explain model outputs with supporting database records and flag missing or stale information. Instructor approval for this new soccer scope has not yet been confirmed. Previous export-specific work is not part of the soccer setup pull request.
 
-### API documentation
+### Current API documentation
 
-- [API-Football documentation](https://www.api-football.com/documentation_v3)
-- [Free plan and season limitations](https://www.api-football.com/pricing)
-- [Account setup and authentication](https://www.api-football.com/news/post/how-to-get-started-with-api-football-the-complete-beginners-guide)
+- [football-data.org competition and match endpoints](https://docs.football-data.org/general/v4/competition.html)
+- [Plans and delayed free scores](https://www.football-data.org/pricing)
 
-The direct API uses the `x-apisports-key` header. Store the key only in local `.env` or deployment secrets. `.env.example` contains empty variable names only. Data licensing, attribution, and redistribution terms must be reviewed before publishing data.
+Authentication uses `X-Auth-Token`. Keep the token in `.env` or GitHub secrets.
 
 ## How to run this project
 
-Set `API_FOOTBALL_KEY` in local `.env`, then run from the project folder:
+Set `APP_DATABASE_URL` for the read-only website and assignment queries. The
+sync separately uses `FOOTBALL_DATA_API_KEY` and `DATABASE_URL`.
 
 ```powershell
-.venv\Scripts\python.exe scripts/check_setup.py
-.venv\Scripts\python.exe scripts/check_football_api.py
+.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+.venv\Scripts\python.exe evals/check_reference.py
 ```
 
-The soccer connection check calls `/status` and `/leagues`, verifies an active subscription, and finds the five target leagues. It does not print the key or create a database. Full soccer ingestion and model evaluation are future work.
+Both default to the new provider's 2026/27 data. The sync already runs twice daily.
 
 ## Credits
 
-Soccer data provider: [API-Football / API-Sports](https://www.api-football.com/). This project's calculated probabilities and interpretations will be distinguished from provider data.
+Current data provided by [football-data.org](https://www.football-data.org/). Historical 2023/24 and 2024/25 records came from API-Football. This project's calculated probabilities and interpretations will be distinguished from provider data.
 
 ## Project Proposal
 
-**Data source and backup.** My main source is API-Football, which I used to collect Premier League fixtures for the 2023 and 2024 seasons. If its access breaks, football-data.org is my backup, since it covers the same competitions and I have already worked with it.
+**Data source.** My current source is football-data.org for all five leagues in 2026/27. API-Football supplied the preserved historical dataset; it is excluded from default website and assignment queries.
 
 **Decision and workflow.** The decision I chose is "Which match do I analyze?" across Europe's five major football leagues. Today I make it by checking ESPN and OneFootball separately and comparing statistics by hand. In my first logged entry this took 12 minutes with a confidence of 3 out of 5, and much of the time went to switching between apps to find the same kind of information. My system should bring the statistics I care about into one place, so I can decide faster and with more confidence, based on real statistics rather than recent winning streaks.
 
