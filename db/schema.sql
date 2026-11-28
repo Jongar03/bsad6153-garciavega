@@ -1,9 +1,10 @@
 -- Football database: see docs/schema.md for the design and relationships.
--- Source IDs are primary keys, which enforce UNIQUE and NOT NULL.
+-- Provider-namespaced IDs are primary keys: API-Football positive;
+-- football-data.org negative source IDs. See docs/football_data_sync.md.
 -- IF NOT EXISTS permits reruns but does not migrate existing tables.
 BEGIN;
 
--- One row per API-Football league.
+-- One row per provider-specific league.
 CREATE TABLE IF NOT EXISTS public.league (
     league_id integer PRIMARY KEY,
     name text NOT NULL,
@@ -12,7 +13,7 @@ CREATE TABLE IF NOT EXISTS public.league (
     last_updated_at timestamptz NOT NULL DEFAULT now()
 );
 
--- One row per API-Football team.
+-- One row per provider-specific team.
 CREATE TABLE IF NOT EXISTS public.team (
     team_id integer PRIMARY KEY,
     name text NOT NULL,

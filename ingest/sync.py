@@ -1,4 +1,4 @@
-"""Sync API-Football into PostgreSQL. Default scope: league 39, seasons 2023/2024.
+"""Sync football-data.org into PostgreSQL: five leagues, current season by default.
 
 python ingest/sync.py --dry-run  # fetch/validate/compare, roll back all changes
 python ingest/sync.py            # commit data and checkpoints together
@@ -50,6 +50,9 @@ class SyncError(Exception):
 
 
 class FixtureClient:
+    def request_details(self, params):
+        return "https://v3.football.api-sports.io/fixtures", params, {"x-apisports-key": self.key}
+
     def __init__(self, key):
         self.key = key
         self.session = requests.Session()
@@ -62,9 +65,10 @@ class FixtureClient:
             self.last_request = time.monotonic()
             delay = retry_delay(None, attempt)
             try:
+                url, query, headers = self.request_details(params)
                 response = self.session.get(
-                    "https://v3.football.api-sports.io/fixtures", params=params,
-                    headers={"x-apisports-key": self.key}, timeout=(10, 60),
+                    url, params=query,
+                    headers=headers, timeout=(10, 60),
                     allow_redirects=False,
                 )
                 if response.status_code == 429 or 500 <= response.status_code <= 599:
@@ -143,11 +147,21 @@ def upsert_rows(conn, rows, schema="public"):
     for table, batch in zip(TABLES, rows):
         inserted = updated = 0
         statement = upsert_sql(table, schema)
-        for row in batch:
-            result = conn.execute(statement, row).fetchone()
-            if result is not None:
-                inserted += int(result[0])
-                updated += int(not result[0])
+        # Pipeline bounded batches to avoid one network round trip per match.
+        for offset in range(0, len(batch), 250):
+            cursors = []
+            try:
+                with conn.pipeline():
+                    for row in batch[offset:offset + 250]:
+                        cursors.append(conn.execute(statement, row))
+                for cursor in cursors:
+                    result = cursor.fetchone()
+                    if result is not None:
+                        inserted += int(result[0])
+                        updated += int(not result[0])
+            finally:
+                for cursor in cursors:
+                    cursor.close()
         counts[table] = {"inserted": inserted, "updated": updated}
     return counts
 
@@ -168,7 +182,7 @@ def synchronize(conn, client, league, seasons, force_full=False, progress=None):
                 FROM public.match WHERE league_id = %s AND season = %s""",
                 (league, season)).fetchone()[0]
             params, full = request_plan(league, season, state, latest, now, force_full)
-            print("Request:", json.dumps(params), "mode:", "full" if full else "overlap")
+            print("Request:", json.dumps(params), "mode:", "full" if full else "overlap", flush=True)
             payload = client.get(params)
             count = validate_payload(payload, league, season)
             if full and count == 0:
@@ -215,9 +229,13 @@ def logged_sync(conn, client, args, schema='public'):
     print('run_id:', run_id, flush=True)
     try:
         if not client.key:
-            raise SyncError('API_FOOTBALL_KEY is missing.')
+            raise SyncError('The selected provider API key is missing.')
         conn.execute("SET LOCAL statement_timeout = '60s'")
-        result = synchronize(conn, client, args.league, list(dict.fromkeys(args.seasons)), args.full, progress)
+        if getattr(args, 'provider', 'api-football') == 'football-data':
+            from ingest.football_data import sync_all
+            result = sync_all(conn, client, args, progress)
+        else:
+            result = synchronize(conn, client, args.league, list(dict.fromkeys(args.seasons)), args.full, progress)
         if args.dry_run:
             conn.rollback()
             finish_run(conn, run_id, 'partial', {'records_fetched': result['records_fetched']},
@@ -239,20 +257,30 @@ def logged_sync(conn, client, args, schema='public'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--provider', choices=('football-data', 'api-football'), default='football-data')
+    parser.add_argument('--competitions', nargs='+', choices=('PL', 'PD', 'BL1', 'SA', 'FL1'), default=['PL', 'PD', 'BL1', 'SA', 'FL1'])
     parser.add_argument("--league", type=int, default=39)
-    parser.add_argument("--seasons", type=int, nargs="+", default=[2023, 2024])
+    parser.add_argument("--seasons", type=int, nargs="+")
     parser.add_argument("--full", action="store_true", help="Reconcile entire configured seasons")
     parser.add_argument("--dry-run", action="store_true", help="Fetch and test writes, then roll back")
     parser.add_argument('--trigger', choices=('schedule', 'manual'), default='manual')
     args = parser.parse_args()
+    if args.seasons is None:
+        today = datetime.now(timezone.utc)
+        args.seasons = [today.year if today.month >= 7 else today.year - 1] if args.provider == 'football-data' else [2023, 2024]
     if args.league < 1 or any(s < 1900 or s > datetime.now(timezone.utc).year for s in args.seasons):
         parser.error("Choose a positive league ID and valid seasons.")
     load_dotenv(ROOT / ".env")
-    url, key = os.getenv("DATABASE_URL"), os.getenv("API_FOOTBALL_KEY")
+    url = os.getenv("DATABASE_URL")
+    key = os.getenv('FOOTBALL_DATA_API_KEY' if args.provider == 'football-data' else 'API_FOOTBALL_KEY')
     if not url:
         print("[FAIL] DATABASE_URL must be set; no database log can be written.")
         return 1
-    client = FixtureClient(key)
+    if args.provider == 'football-data':
+        from ingest.football_data import FootballDataClient
+        client = FootballDataClient(key)
+    else:
+        client = FixtureClient(key)
     try:
         with psycopg.connect(url, connect_timeout=10) as conn:
             conn.execute((ROOT / 'db/sync_runs.sql').read_text(encoding='utf-8'))
@@ -271,4 +299,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.modules.setdefault('ingest.sync', sys.modules[__name__])
     raise SystemExit(main())
