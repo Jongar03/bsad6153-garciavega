@@ -56,10 +56,10 @@ through provider/scheduler outages. No live-score or advanced-statistics promise
 
 ## Scheduled deployment
 
-The local workflow now expects FOOTBALL_DATA_API_KEY as a GitHub Actions secret,
-alongside DATABASE_URL. Add the token to that repository secret and publish the
-code/workflow to the default branch to activate the updated schedule. A local
-load does not deploy GitHub Actions. Never commit .env or put tokens in YAML.
+The workflow reads FOOTBALL_DATA_API_KEY and DATABASE_URL from GitHub Actions
+repository secrets. Both secrets are configured. The schedule is 00:23 and
+12:23 UTC and uses the workflow on the default branch. GitHub may delay runs.
+A local load does not deploy GitHub Actions. Never commit .env or put tokens in YAML.
 The application must display attribution: Data provided by football-data.org.
 
 Official reference: https://docs.football-data.org/general/v4/competition.html
@@ -83,5 +83,8 @@ Official reference: https://docs.football-data.org/general/v4/competition.html
 - Verified through APP_DATABASE_URL: PL 380, PD 380, BL1 306, SA 380, FL1 306
   for season 2026. Historical API-Football seasons 2023 and 2024 remain at 380
   matches each: 2,512 matches total. The latest run completed successfully.
-- GitHub workflow changes are local; the new secret and publication to the
-  default branch are still required for scheduled refreshes with this provider.
+- The FOOTBALL_DATA_API_KEY repository secret was configured and the hosted
+  workflow passed all steps, including the database sync, in
+  [release verification run](https://github.com/Jongar03/bsad6153-garciavega/actions/runs/46183894789).
+  Publication is tracked in [PR #9](https://github.com/Jongar03/bsad6153-garciavega/pull/9);
+  the default-branch workflow takes effect when that PR is merged.
