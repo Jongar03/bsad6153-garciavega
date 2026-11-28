@@ -101,6 +101,7 @@ st.title("My BSAD 6153 Project")
 st.caption("Replace this title and caption with what your site helps you decide.")
 
 freshness_banner()
+st.caption("Data provided by [football-data.org](https://www.football-data.org). Scores may be delayed.")
 
 st.header("Data")
 st.write("Your Week 4 views go here: at least two views that answer your own questions.")

@@ -1,5 +1,14 @@
 # Football data download
 
+## Current pipeline (football-data.org)
+
+The default `python ingest/sync.py` now loads all five leagues for the current
+season, with a full reconciliation on every run. Use `--seasons 2026` for
+2026/27, and `--dry-run` to preview. Set `FOOTBALL_DATA_API_KEY` and `DATABASE_URL`.
+The details below describe the historical API-Football mode, still available
+with `--provider api-football --league 39 --seasons 2023 2024`.
+See [current mapping and operation](../docs/football_data_sync.md).
+
 ## Milestone 3 sync (Part B)
 
 `ingest/sync.py` fetches fixtures, validates them using the existing loader, and

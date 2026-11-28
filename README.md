@@ -1,18 +1,20 @@
 # BSAD 6153 Project: Exportation 1
 
-## Milestone 3: scheduled football sync
+## Current sync: five leagues from football-data.org
 
 The workflow `.github/workflows/sync.yml` runs every 12 hours at **00:23 and
-12:23 UTC** and also supports **Run workflow** (`workflow_dispatch`). Historical
-Premier League seasons 2023/2024 change infrequently, so twice daily is enough
-to check for corrections without spending quota on minute-by-minute polling.
-Normal operation makes two fixture requests per run, approximately four/day;
-retries can increase this to twenty/day. Other uses of the API key share its
-quota. A weekly full reconciliation catches older corrections. Minute 23 avoids
+12:23 UTC** and also supports **Run workflow** (`workflow_dispatch`). The updated
+pipeline uses football-data.org for Premier League, La Liga, Bundesliga,
+Serie A and Ligue 1. It reconciles the full season each run: five requests,
+approximately ten/day without retries, paced at least 6.1 seconds apart.
+The default season is the starting year, rolling over in July; use
+`--seasons 2026` to pin 2026/27. Free-tier scores are delayed, not live.
+Historical API-Football data is retained. See `docs/football_data_sync.md`.
+Minute 23 avoids
 the top-of-hour rush, though GitHub may still delay or skip a scheduled run.
 
 Store **DATABASE_URL** (the owner Session pooler connection) and
-**API_FOOTBALL_KEY** as GitHub repository Actions secrets. The workflow passes
+**FOOTBALL_DATA_API_KEY** as GitHub repository Actions secrets. The workflow passes
 them only to the sync step through environment variables. No values belong in
 YAML or Git. The job has read-only repository access, serializes sync runs, and
 fails visibly if tests, dependency installation, or sync fail. Review GitHub

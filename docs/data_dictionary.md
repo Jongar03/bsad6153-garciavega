@@ -1,5 +1,14 @@
 # Data dictionary
 
+## Current-season provider update — 28 November 2026
+
+The default sync now uses football-data.org v4 for PL, PD, BL1, SA and FL1,
+with season 2026 representing 2026/27. All five authenticated match endpoints
+were verified. The old API-Football records remain historical data.
+See [provider mapping and operation](football_data_sync.md) for ID namespaces,
+field transformations, status mappings, refresh behavior and deployment steps.
+This supersedes the default-provider and historical-only scope statements below.
+
 Checked on 29 October 2026. Evidence is limited to `ingest/fetch.py`, football files under `data/sample/` and `data/raw/`, and the official documentation and terms linked below. Counts describe the saved files, not every record the providers might supply. Documentation and terms were re-read for this revision. “Not documented by the API” means no explicit rule was found in the official pages reviewed; “The terms do not address this” means no explicit provision was found for that particular point, not that permission is granted. Assessments and the owner’s description of local access are labeled separately.
 
 ## 1. Source

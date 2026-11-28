@@ -58,8 +58,31 @@ def main():
                 conn.rollback()
             else:
                 raise AssertionError('Status CHECK missing')
+            # A later league failure must roll back an earlier league's writes.
+            args.provider = 'football-data'
+            args.competitions = ['PL', 'PD']
+            args.seasons = [2026]
+            args.dry_run = False
+            def first_league(c, client, league, seasons, full, progress):
+                c.execute('INSERT INTO pg_temp.probe VALUES (99)')
+                progress['records_fetched'] = 1
+                return {'records_fetched': 1, 'records_inserted': 1, 'records_updated': 0,
+                        'tables': {t: {'inserted': 0, 'updated': 0} for t in ('league', 'team', 'match')}}
+            calls = iter((first_league, failed))
+            with patch('ingest.football_data.synchronize', side_effect=lambda *a: next(calls)(*a)):
+                try:
+                    logged_sync(conn, Mock(key='fake'), args, 'pg_temp')
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError('Expected second league failure')
+            assert conn.execute('SELECT count(*) FROM pg_temp.probe').fetchone()[0] == 1
+            last = conn.execute('''SELECT status, records_fetched, records_inserted,
+                records_updated FROM pg_temp.sync_runs ORDER BY started_at DESC LIMIT 1''').fetchone()
+            assert last == ('failed', 8, 0, 0)
         print('PASS: success persisted; failure rolled back data but retained log; dry run rolled back data; secrets omitted; status CHECK enforced.')
         print('All test tables were temporary. No production records or history changed.')
+        print('PASS: second-league failure rolled back the first league and retained aggregate failure counts.')
         return 0
     except Exception as error:
         print('FAIL:', type(error).__name__, '(details hidden)')

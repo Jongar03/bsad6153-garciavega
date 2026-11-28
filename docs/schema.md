@@ -1,5 +1,12 @@
 # Football database design
 
+Current update: football-data.org records use the negative of their provider ID
+in league, team and match keys (including foreign keys and sync_state).
+Positive IDs remain API-Football records. Rows identify provider-specific entities;
+the same real team/league may have one row per provider. Cross-provider historical
+analysis requires an explicit mapping, not a join on matching numeric IDs or names.
+See [current ingestion mapping](football_data_sync.md). No table migration is needed.
+
 This design uses the API-Football league, team, and fixture IDs in our saved JSON. The latest checked download contains 760 unique Premier League matches across the 2023 and 2024 seasons. IDs from football-data.org are separate and are not treated as API-Football IDs.
 
 ## Entity-relationship diagram
