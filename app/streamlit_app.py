@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import football_queries as queries
-import pandas as pd
+from app.dashboard_data import fetch_dashboard, freshness_message
 from datetime import datetime, timezone
 
 import psycopg
@@ -28,58 +28,38 @@ from dotenv import load_dotenv
 # Locally, secrets come from .env. On Render they come from the service's environment settings.
 load_dotenv()
 
-# Your Week 3 freshness guarantee: older data than this triggers a visible warning.
+# Incident threshold; the separate 12-hour polling target triggers an earlier warning.
 FRESHNESS_HOURS = float(os.environ.get("FRESHNESS_HOURS", "24"))
 
 st.set_page_config(page_title="Football 2026/27", page_icon=":soccer:", layout="wide")
 
 
 @st.cache_data(ttl=600)
-def load_dashboard():
-    with psycopg.connect(os.environ["APP_DATABASE_URL"], connect_timeout=10) as conn:
-        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        conn.execute("SET LOCAL statement_timeout = '30s'")
-        conn.execute("SET LOCAL TIME ZONE 'UTC'")
-        result = {}
-        for name, query in (("coverage", queries.COVERAGE), ("fixtures", queries.FIXTURES),
-                            ("form", queries.FORM), ("freshness", queries.FRESHNESS)):
-            cursor = conn.execute(query)
-            result[name] = pd.DataFrame(cursor.fetchall(), columns=[c.name for c in cursor.description])
-        return result
+def load_dashboard(league_id=None):
+    # The selection is a cache key and a bound SQL parameter in the data layer.
+    return fetch_dashboard(league_id)
 
 
 def show_data():
     if not os.environ.get("APP_DATABASE_URL"):
         st.info("The data connection is not configured yet.")
         return
+    banner = st.empty()
+    choice = st.selectbox("League", ["All five leagues", *queries.LEAGUES.values()])
+    selected = next((k for k, v in queries.LEAGUES.items() if v == choice), None)
     try:
-        data = load_dashboard()
-    except psycopg.Error:
-        st.warning("The data is unavailable right now. Please try again shortly.")
+        data = load_dashboard(selected)
+    except (psycopg.Error, ValueError):
+        banner.warning("The data is unavailable right now. Please try again shortly.")
         return
-    coverage, fresh = data["coverage"], data["freshness"]
-    expected = set(queries.LEAGUES)
-    if set(coverage["league_id"]) != expected or set(fresh["league_id"]) != expected:
-        st.warning("2026/27 coverage or refresh history is missing for one or more leagues.")
-    if not fresh.empty:
-        oldest = min(fresh["last_success_at"])
-        age = (datetime.now(timezone.utc) - oldest).total_seconds() / 3600
-        message = f"Oldest league refresh: {oldest:%Y-%m-%d %H:%M} UTC. Updates twice daily."
-        if age > FRESHNESS_HOURS:
-            st.warning(message + " Data may be out of date.")
-        else:
-            st.success(message)
+    level, message = freshness_message(data, FRESHNESS_HOURS)
+    getattr(banner, level)(message)
+    coverage = data["coverage"]
     if coverage.empty:
         st.info("No 2026/27 matches have been loaded yet.")
         return
-    choice = st.selectbox("League", ["All five leagues", *queries.LEAGUES.values()])
-    selected = next((k for k, v in queries.LEAGUES.items() if v == choice), None)
     fixtures = data["fixtures"]
     form = data["form"]
-    if selected is not None:
-        fixtures = fixtures[fixtures.league_id == selected]
-        league_name = coverage.loc[coverage.league_id == selected, "league"].iloc[0] if selected in set(coverage.league_id) else None
-        form = form[form.league == league_name]
     left, right = st.columns(2)
     left.metric("Season matches", len(fixtures))
     right.metric("Finished matches", int((fixtures.status == 'FT').sum()))

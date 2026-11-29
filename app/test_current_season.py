@@ -10,23 +10,27 @@ import psycopg
 from streamlit.testing.v1 import AppTest
 import football_queries as q
 from evals.check_reference import read_questions
+from app import dashboard_data as dashboard
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Connection:
+    def __init__(self):
+        self.calls = []
     def __enter__(self): return self
     def __exit__(self, *args): pass
-    def execute(self, query):
+    def execute(self, query, params=None):
+        self.calls.append((query, params))
         now = datetime.now(timezone.utc)
         if query == q.COVERAGE:
             columns = ['league_id', 'league', 'season', 'matches', 'finished', 'scheduled', 'missing_final_scores']
             rows = [(identity, name, 2026, 2, 1, 1, 0) for identity, name in q.LEAGUES.items()]
-        elif query == q.FIXTURES:
+        elif query == dashboard.FIXTURES:
             columns = ['league_id', 'league', 'kickoff_utc', 'home_team', 'away_team', 'status', 'home_goals', 'away_goals']
             rows = [(-2021, 'Premier League', now-timedelta(days=1), 'Arsenal FC', 'Liverpool FC', 'FT', 1, 0),
                     (-2014, 'La Liga', now+timedelta(days=1), 'Madrid', 'Barcelona', 'NS', None, None)]
-        elif query == q.FORM:
+        elif query == dashboard.FORM:
             columns = ['league', 'team_id', 'team', 'matches_counted', 'goals_scored', 'goals_conceded', 'points', 'points_per_match', 'first_match', 'last_match']
             rows = [('Premier League', -57, 'Arsenal FC', 1, 1, 0, 3, 3.0, now, now)]
         elif query == q.FRESHNESS:
@@ -34,10 +38,23 @@ class Connection:
             rows = [(identity, now) for identity in q.LEAGUES]
         else:
             columns, rows = [], []
-        return SimpleNamespace(description=[SimpleNamespace(name=c) for c in columns], fetchall=lambda: rows)
+        if query == 'SELECT current_user':
+            rows = [('app_reader',)]
+        elif query == dashboard.LATEST_SYNC:
+            rows = [(now,)]
+        elif query == dashboard.FIXTURES and params[1] is not None:
+            rows = [r for r in rows if r[0] == params[1]]
+        elif query == dashboard.FORM and params[1] is not None:
+            rows = [r for r in rows if r[0] == q.LEAGUES[params[1]]]
+        return SimpleNamespace(description=[SimpleNamespace(name=c) for c in columns],
+                               fetchall=lambda: rows, fetchone=lambda: rows[0])
 
 
 class CurrentSeasonTests(unittest.TestCase):
+    def setUp(self):
+        import streamlit as st
+        st.cache_data.clear()
+
     def test_assignment_exports_match_shared_scope(self):
         rows = read_questions(ROOT / 'evals/golden_questions.csv')
         for row in rows:
@@ -59,6 +76,11 @@ class CurrentSeasonTests(unittest.TestCase):
         app.selectbox[0].set_value('Premier League').run()
         self.assertFalse(app.exception)
         self.assertTrue(any('No matches match' in x.value for x in app.info))
+        calls = connect.return_value.calls
+        self.assertIn((dashboard.FIXTURES, (2026, None, None)), calls)
+        self.assertIn((dashboard.FIXTURES, (2026, -2021, -2021)), calls)
+        self.assertIn((dashboard.FORM, (2026, -2021, -2021)), calls)
+        self.assertTrue(any('Last successful sync:' in x.value and 'hours ago' in x.value for x in app.success))
 
     @patch.dict(os.environ, {'APP_DATABASE_URL': 'different-test-connection'})
     @patch('psycopg.connect', side_effect=psycopg.OperationalError('secret must not be shown'))
@@ -69,6 +91,40 @@ class CurrentSeasonTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any('unavailable' in x.value for x in app.warning))
         self.assertNotIn('secret must not be shown', str(app.warning))
+
+
+    @patch.dict(os.environ, {'APP_DATABASE_URL': 'test-only'})
+    @patch('psycopg.connect', return_value=Connection())
+    def test_freshness_scope_and_thresholds(self, connect):
+        data = dashboard.fetch_dashboard()
+        now = datetime.now(timezone.utc)
+        self.assertEqual(dashboard.freshness_message(data, now=now)[0], 'success')
+        data['last_sync'] = now - timedelta(hours=13)
+        self.assertEqual(dashboard.freshness_message(data, now=now)[0], 'warning')
+        data['last_sync'] = now
+        data['freshness']['last_success_at'] = now - timedelta(hours=25)
+        level, message = dashboard.freshness_message(data, now=now)
+        self.assertEqual(level, 'warning')
+        self.assertIn('incident threshold is exceeded', message)
+        data['freshness'] = data['freshness'].iloc[:4]
+        self.assertIn('missing', dashboard.freshness_message(data, now=now)[1])
+        data['last_sync'] = None
+        self.assertIn('No completed successful', dashboard.freshness_message(data, now=now)[1])
+
+    @patch('psycopg.connect')
+    def test_invalid_league_never_reaches_database(self, connect):
+        with self.assertRaises(ValueError):
+            dashboard.fetch_dashboard('1; DROP TABLE match')
+        connect.assert_not_called()
+
+    @patch.dict(os.environ, {'APP_DATABASE_URL': 'test-only'})
+    @patch('psycopg.connect')
+    def test_admin_role_is_rejected(self, connect):
+        conn = connect.return_value.__enter__.return_value
+        conn.execute.return_value.fetchone.return_value = ('postgres',)
+        with self.assertRaises(psycopg.OperationalError):
+            dashboard.fetch_dashboard()
+        self.assertNotIn(dashboard.FIXTURES, [c.args[0] for c in conn.execute.call_args_list])
 
 
 if __name__ == '__main__':
