@@ -66,6 +66,17 @@ def show_data():
     st.subheader("Results and fixtures")
     view = st.radio("Match view", ["Results", "Upcoming fixtures", "All season matches"], horizontal=True)
     shown = fixtures.copy()
+    teams = sorted(set(fixtures.home_team.dropna()) | set(fixtures.away_team.dropna()))
+    team = st.selectbox("Team", ["All teams", *teams], key=f"team_{selected}")
+    if team != "All teams":
+        shown = shown[(shown.home_team == team) | (shown.away_team == team)]
+        opponents = sorted((set(shown.home_team) | set(shown.away_team)) - {team})
+        opponent = st.selectbox("Opponent", ["All opponents", *opponents], key=f"opponent_{selected}_{team}")
+        if opponent != "All opponents":
+            shown = shown[(shown.home_team == opponent) | (shown.away_team == opponent)]
+    st.caption("Team and opponent filter this match table only, in either home/away order. "
+               "Choose All season matches to include both results and scheduled meetings. "
+               "Season totals and form below remain for the selected league.")
     if view == "Results":
         shown = shown[shown.status == 'FT'].sort_values('kickoff_utc', ascending=False)
     elif view == "Upcoming fixtures":

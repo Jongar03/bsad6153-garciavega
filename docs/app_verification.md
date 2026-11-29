@@ -73,3 +73,15 @@ hours. These checks validate the branch code, not a redeployment of the live sit
 Offline checks cover bound league parameters, UI filtering, stale/missing scope
 history, database failures, invalid league input and rejection of an admin role.
 The student screenshots above remain the separately observed live-site evidence.
+
+## Usage-driven team filter — 29 November 2026
+
+The student reported spending eight minutes finding Arsenal–Liverpool meetings
+and requested a faster lookup. Added Team and optional Opponent selectors to
+the match table, matching either home/away order. Select All season matches
+to see completed and scheduled meetings together. These controls leave league
+metrics and form unchanged, as explained in the UI. This documents the change,
+not a claim that a follow-up timed student session has occurred.
+
+Validation: 28 offline tests passed, including both team-selection directions,
+no upcoming meeting, and changing leagues without retaining an invalid team.

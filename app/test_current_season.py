@@ -111,6 +111,25 @@ class CurrentSeasonTests(unittest.TestCase):
         data['last_sync'] = None
         self.assertIn('No completed successful', dashboard.freshness_message(data, now=now)[1])
 
+    @patch.dict(os.environ, {'APP_DATABASE_URL': 'test-only'})
+    @patch('psycopg.connect', return_value=Connection())
+    def test_team_and_opponent_filters(self, connect):
+        app = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=20).run()
+        app.radio[0].set_value('All season matches').run()
+        app.selectbox[1].set_value('Liverpool FC').run()
+        app.selectbox[2].set_value('Arsenal FC').run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.dataframe[0].value['Home'].tolist(), ['Arsenal FC'])
+        app.selectbox[1].set_value('Arsenal FC').run()
+        app.selectbox[2].set_value('Liverpool FC').run()
+        self.assertEqual(app.dataframe[0].value['Away'].tolist(), ['Liverpool FC'])
+        app.radio[0].set_value('Upcoming fixtures').run()
+        self.assertTrue(any('No matches match' in x.value for x in app.info))
+        app.selectbox[0].set_value('La Liga').run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox[1].value, 'All teams')
+        self.assertEqual(app.dataframe[0].value['Home'].tolist(), ['Madrid'])
+
     @patch('psycopg.connect')
     def test_invalid_league_never_reaches_database(self, connect):
         with self.assertRaises(ValueError):
