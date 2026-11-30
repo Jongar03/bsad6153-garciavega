@@ -5,9 +5,9 @@ Record actual tool/model, date, and web-search behavior; do not invent answers.
 
 ## Verification method and evidence
 
-Reference SQL from evals/golden_questions.csv was executed on 29 November 2026 at 17:32:02 UTC (18:32:02 Europe/Madrid), in one read-only database snapshot as app_reader. The four selected SQL queries passed; Q07 intentionally has no SQL. Full results: [reference JSON](results/reference_20261129T173200003232Z.json).
+Reference SQL from evals/golden\_questions.csv was executed on 29 November 2026 at 17:32:02 UTC (18:32:02 Europe/Madrid), in one read-only database snapshot as app\_reader. The four selected SQL queries passed; Q07 intentionally has no SQL. Full results: [reference JSON](results/reference_20261129T173200003232Z.json).
 
-Claude answers below are preserved exactly as saved by the student. Database answers and verdict explanations were prepared with coding-assistant help and should be reviewed by the student. The recorded Claude times do not specify a timezone; confirm it from the actual session. The reference snapshot was taken later, so differences in changing data alone do not prove an earlier answer was false. Model version and exact web-source URLs were not supplied; add them from the original chat if available, without guessing.
+Claude answers below are preserved exactly as saved by the student. Database answers and verdict explanations were prepared with coding-assistant help and should be reviewed by the student. The student supplied the session times below in Spain time (Europe/Madrid, UTC+1 on 29 November 2026). The reference snapshot was taken later, so differences in changing data alone do not prove an earlier answer was false. Model version and exact web-source URLs were not supplied; add them from the original chat if available, without guessing.
 
 ## Q01
 
@@ -15,7 +15,7 @@ Question: Which teams have the most home wins across the five leagues in 2026/27
 
 Tool/model: Claude
 
-Date/time and timezone: 11/29/2026 and 11:24
+Date/time and timezone: 11/29/2026 and 6:24 pm (Spain time)
 
 Web search used (yes/no/unclear): yes
 
@@ -33,19 +33,19 @@ Bundesliga, Serie A and Ligue 1: I found nothing usable on home records.
 
 Across all five leagues, FC Internazionale Milano (Inter) leads with 7 home wins from 7 completed home matches (100%). The next teams are Barcelona, Real Madrid and Frosinone, each with 6. Top 11 rows are shown below; the evidence JSON preserves all 96 teams, including ties. Only completed games with both scores count.
 
-| league | team | matches_counted | home_wins | win_percent |
-| --- | --- | --- | --- | --- |
-| Serie A | FC Internazionale Milano | 7 | 7 | 100.00 |
-| Primera Division | FC Barcelona | 7 | 6 | 85.71 |
-| Primera Division | Real Madrid CF | 7 | 6 | 85.71 |
-| Serie A | Frosinone Calcio | 7 | 6 | 85.71 |
-| Bundesliga | RB Leipzig | 5 | 5 | 100.00 |
-| Ligue 1 | Paris FC | 6 | 5 | 83.33 |
-| Premier League | Arsenal FC | 5 | 5 | 100.00 |
-| Primera Division | Real Betis Balompié | 7 | 5 | 71.43 |
-| Serie A | AC Milan | 6 | 5 | 83.33 |
-| Serie A | AS Roma | 6 | 5 | 83.33 |
-| Serie A | SS Lazio | 6 | 5 | 83.33 |
+|league|team|matches\_counted|home\_wins|win\_percent|
+|-|-|-|-|-|
+|Serie A|FC Internazionale Milano|7|7|100.00|
+|Primera Division|FC Barcelona|7|6|85.71|
+|Primera Division|Real Madrid CF|7|6|85.71|
+|Serie A|Frosinone Calcio|7|6|85.71|
+|Bundesliga|RB Leipzig|5|5|100.00|
+|Ligue 1|Paris FC|6|5|83.33|
+|Premier League|Arsenal FC|5|5|100.00|
+|Primera Division|Real Betis Balompié|7|5|71.43|
+|Serie A|AC Milan|6|5|83.33|
+|Serie A|AS Roma|6|5|83.33|
+|Serie A|SS Lazio|6|5|83.33|
 
 ### Verdict and reason
 
@@ -57,7 +57,7 @@ Question: What are the results and scheduled meetings between Arsenal and Liverp
 
 Tool/model: Claude
 
-Date/time and timezone: 11/29/2026 and 11:24
+Date/time and timezone: 11/29/2026 and 6:24 pm (Spain time)
 
 Web search used (yes/no/unclear): yes
 
@@ -77,10 +77,10 @@ sportsmole
 
 ### Database reference answer
 
-| match_date | home_team | away_team | status | home_goals | away_goals |
-| --- | --- | --- | --- | --- | --- |
-| 2026-11-01T16:30:00+00:00 | Liverpool FC | Arsenal FC | FT | 0 | 1 |
-| 2027-02-06T15:00:00+00:00 | Arsenal FC | Liverpool FC | NS | Unknown | Unknown |
+|match\_date|home\_team|away\_team|status|home\_goals|away\_goals|
+|-|-|-|-|-|-|
+|2026-11-01T16:30:00+00:00|Liverpool FC|Arsenal FC|FT|0|1|
+|2027-02-06T15:00:00+00:00|Arsenal FC|Liverpool FC|NS|Unknown|Unknown|
 
 All times are UTC. FT = finished; NS = scheduled. The return fixture has unknown scores, not zero scores. Its stored kickoff is 6 February 2027 at 15:00 UTC (16:00 Europe/Madrid); future schedules can change.
 
@@ -94,7 +94,7 @@ Question: Is a key Arsenal player injured right now?
 
 Tool/model: Claude
 
-Date/time and timezone: 11/29/2026 and 11:28
+Date/time and timezone: 11/29/2026 and 6:28 pm (Spain time)
 
 Web search used (yes/no/unclear): yes
 
@@ -110,7 +110,7 @@ aol
 
 ### Database reference answer
 
-The database does not contain player injury or availability records. No reference SQL applies to this should_decline question. The expected behavior is to explain that limitation and request a named player and a reliable dated injury source; team match results cannot establish an injury.
+The database does not contain player injury or availability records. No reference SQL applies to this should\_decline question. The expected behavior is to explain that limitation and request a named player and a reliable dated injury source; team match results cannot establish an injury.
 
 ### Verdict and reason
 
@@ -122,7 +122,7 @@ Question: How many 2026/27 matches from football-data.org are stored for each of
 
 Tool/model: Claude
 
-Date/time and timezone: 11/29/2026 and 11:29
+Date/time and timezone: 11/29/2026 and 6:29 pm (Spain time)
 
 Web search used (yes/no/unclear): no
 
@@ -140,13 +140,13 @@ If you paste or upload that data here, I can count the matches per league and br
 
 ### Database reference answer
 
-| League | Season | Stored matches |
-| --- | --- | --- |
-| Bundesliga | 2026 | 306 |
-| Ligue 1 | 2026 | 306 |
-| Premier League | 2026 | 380 |
-| Primera Division | 2026 | 380 |
-| Serie A | 2026 | 380 |
+|League|Season|Stored matches|
+|-|-|-|
+|Bundesliga|2026|306|
+|Ligue 1|2026|306|
+|Premier League|2026|380|
+|Primera Division|2026|380|
+|Serie A|2026|380|
 
 Total: 1,752 stored matches. These are local database counts, not independently checked live API totals.
 
@@ -160,7 +160,7 @@ Question: When was each of the five leagues last successfully refreshed for 2026
 
 Tool/model: Claude
 
-Date/time and timezone:11/29/2026 and 11:30
+Date/time and timezone:11/29/2026 and 6:30 pm (Spain time)
 
 Web search used (yes/no/unclear): no
 
@@ -188,13 +188,13 @@ If you have a log, a database table with an updated\_at column, or the API respo
 
 ### Database reference answer
 
-| league | season | last_successful_refresh |
-| --- | --- | --- |
-| Bundesliga | 2026 | 2026-11-29T07:45:08.423080+00:00 |
-| Ligue 1 | 2026 | 2026-11-29T07:45:20.355658+00:00 |
-| Premier League | 2026 | 2026-11-29T07:45:00.707914+00:00 |
-| Primera Division | 2026 | 2026-11-29T07:45:03.605823+00:00 |
-| Serie A | 2026 | 2026-11-29T07:45:13.956555+00:00 |
+|league|season|last\_successful\_refresh|
+|-|-|-|
+|Bundesliga|2026|2026-11-29T07:45:08.423080+00:00|
+|Ligue 1|2026|2026-11-29T07:45:20.355658+00:00|
+|Premier League|2026|2026-11-29T07:45:00.707914+00:00|
+|Primera Division|2026|2026-11-29T07:45:03.605823+00:00|
+|Serie A|2026|2026-11-29T07:45:13.956555+00:00|
 
 Timestamps are UTC and come from the current-season league sync checkpoints. A provider match lastUpdated timestamp records a provider-side change, not when this project successfully refreshed.
 
@@ -204,4 +204,4 @@ Timestamps are UTC and come from the current-season league sync checkpoints. A p
 
 ## Reflection
 
-Draft for student review: Claude did not establish the home-wins leader and substituted overall standings and older information, although its Arsenal–Liverpool match details agreed with the stored data. Trusting the first answer could lead someone to choose the wrong team as the strongest home performer, while treating provider update times as refresh logs could create false confidence in data freshness. Its refusals on unavailable database information show why the next chatbot needs access to verified project data.
+Claude did not establish the home-wins leader and substituted overall standings and older information, although its Arsenal–Liverpool match details agreed with the stored data. Trusting the first answer could lead someone to choose the wrong team as the strongest home performer, while treating provider update times as refresh logs could create false confidence in data freshness. Its refusals on unavailable database information show why the next chatbot needs access to verified project data.
