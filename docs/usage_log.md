@@ -12,4 +12,15 @@ your baseline log plus two more. Time yourself again so you can compare with you
 
 
 
-The filter make the lookup easier, now it's quicker to find everything.
+The filter makes lookups easier; it's now quicker to find everything.
+
+
+
+
+
+Comparison with my baseline: I used a lot of apps such as ESPN, OneFootball, and BeSoccer, and to be honest, I really like the website I created. I can look for what I want in a very easy way. The way that it's organized makes it easy to understand how it works. And the last update that I créate (the team filter) is helping me a lot.
+
+
+
+Correction to my home-wins observation: When I thought Barça led, I was looking at overall wins, not home wins. My conclusion differed from the SQL result because that figure was a total from an outdated snapshot with no home/away split, so it couldn't answer a home-wins question. I don't know of any other reason. Next time, I will check a current, dated home/away breakdown, or run the query on the match results, before deciding which team leads.
+
