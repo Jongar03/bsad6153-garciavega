@@ -33,17 +33,18 @@ cross, and record the correction and actual lines. If you find none, ask the
 professor how to demonstrate the requested cross honestly in your screencast.
 
 
+
 ## Team filter added after the initial review
 
-Student verdict: Pending. In app/streamlit_app.py, lines 69–79 add Team and
+Student verdict: Checked. In app/streamlit\_app.py, lines 69–79 add Team and
 Opponent selectors to the results/fixtures table. Both home/away orders match.
 Changing league resets the team selection for that league; the season metrics
 and form table retain their league scope. The team filters operate on the
 already-loaded fixtures; the existing league filter remains parameterized SQL.
-The APP_PASSWORD reference moved from line 102 to line 114; its behavior is unchanged.
+The APP\_PASSWORD reference moved from line 102 to line 114; its behavior is unchanged.
 
 ## Peer-review correction — 30 November 2026
 
-Student verdict: Pending. app/streamlit_app.py lines 100–102 limit the
+Student verdict: Checked. app/streamlit\_app.py lines 100–102 limit the
 missing-score notice to the selected league. Global coverage remains unchanged
-for the freshness banner. APP_PASSWORD now appears at line 114.
+for the freshness banner. APP\_PASSWORD now appears at line 114.
