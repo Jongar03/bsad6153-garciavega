@@ -9,3 +9,7 @@ your baseline log plus two more. Time yourself again so you can compare with you
 |November 29, 2026|What are the results and scheduled meetings between Arsenal and Liverpool in 2026/27?|I went to the Premier League and looked for the games between those two teams |8 minutes|Yes, because I saw that for the first game between those two the result was: Liverpool 0–1 Arsenal at Anfield on 1 November 2026.|That there is still a game: Arsenal vs Liverpool at the Emirates. Liverpool visit on Saturday 6 February 2027|3|
 
 **Notes on anything that went wrong, or that I didn't trust:**
+
+
+
+The filter make the lookup easier, now it's quicker to find everything.
