@@ -1,5 +1,26 @@
 # BSAD 6153 Project: Football 2026/27
 
+## Milestone 4 website
+
+Public website: https://bsad6153-garciavega.onrender.com/
+
+The milestone-4 PR adds a banner based on completed, successful, non-dry-run
+sync_runs records and passes the league selector to SQL as a bound parameter.
+These changes remain under review until the PR is merged; the live site runs main.
+The banner warns after the 12-hour refresh target; FRESHNESS_HOURS=24 is the
+separate incident threshold. Current-season checkpoints guard against a recent
+historical-provider run masking stale data.
+
+Reads use st.cache_data with a **600-second TTL**, keyed by league selection.
+Ten minutes is shorter than the 12-hour sync interval: a longer TTL could hide
+new results, while a very short TTL would send unnecessary requests to Supabase.
+Numbers can lag the database by up to this cache period, in addition to provider
+and polling delays. Render Free may take about a minute to wake after inactivity.
+The website uses only APP_DATABASE_URL with app_reader and read-only transactions.
+
+Local run: `.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`.
+Verification: `docs/app_verification.md`; student-review draft: `docs/code_tour.md`.
+
 ## Default website and assignment data
 
 The website and `db/queries.sql` / `evals/golden_questions.csv` now use only
@@ -198,3 +219,11 @@ Current data provided by [football-data.org](https://www.football-data.org/). Hi
 - Key expiry: keys can expire or be revoked, so the agent should fail with a clear message, and the key stays in .env, never in Git.
 - Data volume: five leagues over several seasons is a lot of data, so raw files stay out of Git and the agent fetches only what is new.
 - Terms of service: my data dictionary shows that storage and commercial-use terms are partly unclear, so I will use the data only for personal study and re-check the terms before expanding.
+
+### Assistant sign-in setup (Week 5)
+
+Until sign-in is configured, visitors see "Assistant coming in Week 5."
+When implementing the assistant, set APP_PASSWORD privately in the local .env
+and the Render service environment settings. Never commit the password.
+Public football views do not require sign-in. Configuring the password enables
+the existing sign-in form; it does not implement the chatbot itself.
