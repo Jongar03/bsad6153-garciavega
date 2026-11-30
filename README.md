@@ -219,3 +219,11 @@ Current data provided by [football-data.org](https://www.football-data.org/). Hi
 - Key expiry: keys can expire or be revoked, so the agent should fail with a clear message, and the key stays in .env, never in Git.
 - Data volume: five leagues over several seasons is a lot of data, so raw files stay out of Git and the agent fetches only what is new.
 - Terms of service: my data dictionary shows that storage and commercial-use terms are partly unclear, so I will use the data only for personal study and re-check the terms before expanding.
+
+### Assistant sign-in setup (Week 5)
+
+Until sign-in is configured, visitors see "Assistant coming in Week 5."
+When implementing the assistant, set APP_PASSWORD privately in the local .env
+and the Render service environment settings. Never commit the password.
+Public football views do not require sign-in. Configuring the password enables
+the existing sign-in form; it does not implement the chatbot itself.

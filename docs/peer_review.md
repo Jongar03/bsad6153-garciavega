@@ -41,3 +41,18 @@ for Premier League and All five leagues, but not La Liga. All 29 local tests pas
 I also recorded your timestamp suggestion for the next paired SQL/UI capture;
 the older 130 and newer 134 finished-match counts were captured at different
 times. The PR remains open for your review.
+
+## Visitor-facing Assistant message — 30 November 2026
+
+DJ noted that the unconfigured Assistant asked public visitors to add
+APP_PASSWORD. Assistant assessment: valid usability issue, not a password leak.
+Student verdict: Pending personal review. The unconfigured message now says
+"Assistant coming in Week 5." Setup instructions remain in README.md.
+Two new tests verify the unconfigured message has no setup instruction or
+password field, and configured sign-in still displays the password form without
+exposing the protected placeholder. All 31 local tests passed.
+
+Draft reply (not posted): Thanks, DJ. I replaced the public setup instruction
+with "Assistant coming in Week 5." APP_PASSWORD setup is documented in the
+README. Tests cover both configured and unconfigured sign-in; all 31 local tests
+pass. This addresses the visitor-facing message, not a leaked password.

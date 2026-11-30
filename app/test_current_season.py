@@ -156,6 +156,24 @@ class CurrentSeasonTests(unittest.TestCase):
             app.selectbox[0].set_value('All five leagues').run()
             self.assertTrue(has_notice())
 
+    @patch.dict(os.environ, {'APP_DATABASE_URL': 'test-only', 'APP_PASSWORD': ''})
+    @patch('psycopg.connect', return_value=Connection())
+    def test_unconfigured_assistant_shows_visitor_message(self, connect):
+        app = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=20).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any('Assistant coming in Week 5' in x.value for x in app.info))
+        self.assertFalse(any('APP_PASSWORD' in x.value for x in app.info))
+        self.assertEqual(len(app.text_input), 0)
+
+    @patch.dict(os.environ, {'APP_DATABASE_URL': 'test-only', 'APP_PASSWORD': 'test-password-only'})
+    @patch('psycopg.connect', return_value=Connection())
+    def test_configured_assistant_keeps_sign_in(self, connect):
+        app = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=20).run()
+        self.assertFalse(app.exception)
+        self.assertFalse(any('Assistant coming' in x.value for x in app.info))
+        self.assertEqual(app.text_input[0].label, 'Password')
+        self.assertFalse(any('Your Week 5 chatbot' in x.value for x in app.markdown))
+
     @patch('psycopg.connect')
     def test_invalid_league_never_reaches_database(self, connect):
         with self.assertRaises(ValueError):

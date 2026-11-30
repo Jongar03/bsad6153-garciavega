@@ -113,7 +113,7 @@ def signed_in():
         return True
     expected = os.environ.get("APP_PASSWORD", "")
     if not expected:
-        st.info("Sign-in isn't set up yet. Add APP_PASSWORD to your environment (Week 5).")
+        st.info("Assistant coming in Week 5.")
         return False
     with st.form("sign_in"):
         attempt = st.text_input("Password", type="password")
