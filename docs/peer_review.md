@@ -28,9 +28,19 @@ is claimed from his review.
 
 ## Review of DJ's project
 
-Pending: partner PR review, student's verdicts on AI suggestions, an independently
-found issue, and links to the student's posted comments. This record does not
-claim those requirements are complete.
+Jonathan posted three comments on DJ's PR #6 on 30 November 2026. This summary
+was prepared with AI assistance from his actual posted comments and reported
+website experience; it does not claim he independently ran the offline tests.
+
+| Posted comment | Verdict and reason | Origin |
+| --- | --- | --- |
+| [Missing/zero prices and route sorting](https://github.com/dmich-dev/bsad6153-michaud/pull/6#issuecomment-7266245092) | Valid: missing and zero prices are distinct; a sorting clarification would help visitors avoid interpreting alphabetical order as a numeric price ranking. This records the assessment Jonathan adopted in his posted comment. | AI-assisted code review and offline tests; posted by Jonathan. |
+| [Freshness verification](https://github.com/dmich-dev/bsad6153-michaud/pull/6#issuecomment-7266255325) | Valid positive verification: UTC and elapsed age make the warning understandable, and the synthetic tests cover missing, future and stale timestamps. This does not verify the live database. | AI-assisted tests; posted by Jonathan with that limitation stated. |
+| [Provider terminology](https://github.com/dmich-dev/bsad6153-michaud/pull/6#issuecomment-7266335627) | Usability issue: after selecting tencent/hy4-flash, Jonathan could not confidently compare providers because the terminology was unfamiliar. He requested definitions or tooltips. | Jonathan reported the confusion himself during his website visit. AI then explained the terms and helped phrase the comment; it was not identified in the AI's initial technical review. |
+
+The independent observation concerns understanding the interface, not a claim
+that the displayed model data is incorrect. DJ's response to these three
+comments remains to be recorded after it arrives.
 
 ## Draft reply to DJ (not posted)
 
@@ -56,3 +66,24 @@ Draft reply (not posted): Thanks, DJ. I replaced the public setup instruction
 with "Assistant coming in Week 5." APP_PASSWORD setup is documented in the
 README. Tests cover both configured and unconfigured sign-in; all 31 local tests
 pass. This addresses the visitor-facing message, not a leaked password.
+
+## AI-assisted review of DJ's PR #6 — 30 November 2026
+
+Reviewed revision `6a6234db344a5b426878f972f99aab618d07865b` of
+https://github.com/dmich-dev/bsad6153-michaud/pull/6 . Saved a read-only review
+copy under outputs/dj_review. The assistant did not modify or post to DJ's
+repository; Jonathan subsequently posted the three comments linked above.
+All 12 tests in qa/m4_offline.py passed locally with synthetic data and patched
+connections. These checks do not establish DJ's live database permissions,
+current public deployment behavior, or independent SQL/UI number agreement.
+
+| AI observation | Evidence | Student verdict |
+| --- | --- | --- |
+| Missing and zero route prices are distinct | app/streamlit_app.py:26–30 returns Not listed only for None; synthetic route tests preserve zero as 0 and tiny positive decimals exactly. | Valid — adopted in Jonathan's posted price comment; tests performed by AI. |
+| Freshness handles missing, future and over-24-hour timestamps | app/streamlit_app.py:72–87 and synthetic boundary-crossing test; age is recalculated on render even with a cached timestamp. This is not an automatic refresh while a tab sits idle. | Valid — adopted in Jonathan's posted freshness comment; synthetic verification only. |
+| Route price columns are strings, so header sorting is alphabetical | app/streamlit_app.py:65–69 uses rate(); shortlist caption at 44–45 warns about text sorting but route caption at 54–55 does not. Suggest the same warning on the route table; this is a usability improvement, not loss of price precision. | Valid usability improvement — Jonathan requested clarification in his price comment. |
+| PR description is behind the current verification document | Description says public HTTPS deployment is still open and nine tests passed; current docs/app_verification.md:65–67 records a Railway public check and current offline suite has 12 tests. Request updated description; public deployment not independently verified here. | Not adopted in the three posted comments; no student verdict recorded. |
+
+The posted comments and adopted assessments are recorded above. The independent
+terminology observation came from Jonathan's website experience, not from these
+AI findings. No independent execution of the assistant's tests is claimed.
