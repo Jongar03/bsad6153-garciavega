@@ -48,3 +48,29 @@ The APP\_PASSWORD reference moved from line 102 to line 114; its behavior is unc
 Student verdict: Checked. app/streamlit\_app.py lines 100–102 limit the
 missing-score notice to the selected league. Global coverage remains unchanged
 for the freshness banner. APP\_PASSWORD now appears at line 114.
+
+
+## Correction to an overbroad AI explanation — 30 November 2026
+
+Original AI claim (preserved above):
+
+> The APP_PASSWORD reference moved from line 102 to line 114; its behavior is unchanged.
+
+**✘ — Needs qualification.** Reading APP_PASSWORD and checking the password are
+unchanged, but the message shown when sign-in is unconfigured changed following
+DJ's review. Previously it instructed visitors to add APP_PASSWORD; now line 116
+shows "Assistant coming in Week 5." The phrase "its behavior is unchanged" was
+too broad if read as describing the whole sign-in section.
+
+Corrected explanation: app/streamlit_app.py:114 reads APP_PASSWORD. Lines 115–117
+show a visitor-facing coming-soon message and return False when it is absent.
+The password check remains at lines 118–127. The configuration lookup and
+password-check logic are unchanged; the unconfigured-state message changed.
+
+Attribution: the assistant identified this ambiguity during a second review;
+Jonathan requested that the correction be recorded. This does not claim an
+independent student discovery or a newly discovered application defect.
+If "its behavior" is interpreted narrowly as the password lookup alone, the
+original claim is true. This is a clarification of an ambiguous explanation,
+not proof that the lookup was described incorrectly; instructor acceptance as
+the required cross example is not established.
