@@ -85,3 +85,31 @@ not a claim that a follow-up timed student session has occurred.
 
 Validation: 28 offline tests passed, including both team-selection directions,
 no upcoming meeting, and changing leagues without retaining an invalid team.
+
+## Final student-run public website and SQL comparison — 30 November 2026
+
+Jonathan supplied the three screenshots below after the title correction was
+deployed. The public address shown is https://jongar-footbal.me (one final l in
+footbal). The Supabase SQL result records capture time **2026-11-30 16:17:30.67276
+UTC**. The website screenshots were separate captures, not an atomic snapshot;
+their exact capture times are not shown. Their banners display **08:46 UTC**
+with ages of 7.4 and 7.5 hours respectively, consistent with the SQL successful
+sync timestamp **2026-11-30 08:46:09.705586 UTC** at the displayed minute precision.
+
+| Selection and metric | Website | Student-run SQL | Result |
+| --- | ---: | ---: | --- |
+| All five leagues: season matches | 1752 | 1752 | Match |
+| All five leagues: finished matches | 593 | 593 | Match |
+| Premier League: season matches | 380 | 380 | Match |
+| Premier League: finished matches | 120 | 120 | Match |
+
+Query: [final_number_check.sql](evidence/milestone4/final_number_check.sql).
+These are point-in-time observations; later syncs can change finished totals.
+They verify displayed counts and the banner timestamp, not hosted database write
+permissions. The earlier assistant-run JSON is separate from this student-run SQL.
+
+![Public all-five-league totals and freshness banner](evidence/milestone4/final_all_leagues.png)
+
+![Public Premier League totals and freshness banner](evidence/milestone4/final_premier_league.png)
+
+![Student-run Supabase SQL totals and UTC timestamps](evidence/milestone4/final_supabase_numbers.png)
