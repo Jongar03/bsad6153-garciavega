@@ -127,8 +127,8 @@ def signed_in():
     return False
 
 
-st.title("European football Â· 2026/27")
-st.caption("Compare results, upcoming fixtures and recent form across Europeâ€™s five major leagues.")
+st.title("European football - 2026/27")
+st.caption("Compare results, upcoming fixtures and recent form across the five major European leagues.")
 st.caption("Data provided by [football-data.org](https://www.football-data.org). Scores may be delayed.")
 
 show_data()
