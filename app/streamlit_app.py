@@ -97,7 +97,8 @@ def show_data():
         st.info("No completed matches with known scores are available for this selection.")
     else:
         st.dataframe(form.drop(columns=['team_id']), hide_index=True, width='stretch')
-    if int(coverage.missing_final_scores.sum()):
+    notice_coverage = coverage if selected is None else coverage[coverage.league_id == selected]
+    if int(notice_coverage.missing_final_scores.sum()):
         st.warning("Some finished matches have missing scores and are excluded from form calculations.")
 
 

@@ -10,7 +10,7 @@ No student verdicts or deliberate errors have been fabricated.
 |app/streamlit\_app.py: UI and cached reads|Line 29 loads local environment values; line 44 checks for APP\_DATABASE\_URL. It does not open the connection here.|Checked|
 |app/streamlit\_app.py|Lines 37–40 cache fetch\_dashboard by league selection for 600 seconds. Lines 48–51 map the league choice and pass it to that loader.|Checked|
 |app/streamlit\_app.py|Lines 52–54 handle database/selection errors with a plain message; they do not display the exception text.|Checked|
-|app/streamlit\_app.py|Line 113 reads APP\_PASSWORD for the existing future assistant sign-in section. The public data views do not require that password.|Checked|
+|app/streamlit\_app.py|Line 114 reads APP\_PASSWORD for the existing future assistant sign-in section. The public data views do not require that password.|Checked|
 |app/dashboard\_data.py: SQL reads and freshness decisions|Line 21 reads APP\_DATABASE\_URL and opens the only production database connection in app/. Lines 22–25 set a read-only transaction and verify app\_reader.|Checked|
 |app/dashboard\_data.py|Lines 10–12 compose trusted SQL constants with placeholders, not user values. Line 28 builds the bound values. Line 35 executes coverage, fixtures, form and checkpoint queries; only fixtures and form receive league/season values.|Checked|
 |app/dashboard\_data.py|Lines 13–14 define the sync\_runs query; line 37 executes it. It excludes failed, unfinished and dry-run records.|Checked|
@@ -40,4 +40,10 @@ Opponent selectors to the results/fixtures table. Both home/away orders match.
 Changing league resets the team selection for that league; the season metrics
 and form table retain their league scope. The team filters operate on the
 already-loaded fixtures; the existing league filter remains parameterized SQL.
-The APP_PASSWORD reference moved from line 102 to line 113; its behavior is unchanged.
+The APP_PASSWORD reference moved from line 102 to line 114; its behavior is unchanged.
+
+## Peer-review correction — 30 November 2026
+
+Student verdict: Pending. app/streamlit_app.py lines 100–102 limit the
+missing-score notice to the selected league. Global coverage remains unchanged
+for the freshness banner. APP_PASSWORD now appears at line 114.

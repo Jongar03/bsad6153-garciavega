@@ -130,6 +130,32 @@ class CurrentSeasonTests(unittest.TestCase):
         self.assertEqual(app.selectbox[1].value, 'All teams')
         self.assertEqual(app.dataframe[0].value['Home'].tolist(), ['Madrid'])
 
+    @patch.dict(os.environ, {'APP_DATABASE_URL': 'test-only'})
+    def test_missing_score_warning_follows_league_selection(self):
+        class MissingScoreConnection(Connection):
+            def execute(self, query, params=None):
+                cursor = super().execute(query, params)
+                if query == q.COVERAGE:
+                    rows = cursor.fetchall()
+                    rows = [(*row[:-1], 1 if row[0] == -2021 else 0) for row in rows]
+                    cursor.fetchall = lambda: rows
+                return cursor
+
+        with patch('psycopg.connect', return_value=MissingScoreConnection()):
+            app = AppTest.from_file(str(ROOT / 'app/streamlit_app.py'), default_timeout=20).run()
+            has_notice = lambda: any('missing scores' in w.value for w in app.warning)
+            self.assertFalse(app.exception)
+            self.assertTrue(has_notice())
+            app.selectbox[0].set_value('La Liga').run()
+            self.assertFalse(app.exception)
+            self.assertFalse(has_notice())
+            self.assertTrue(any('All five' in x.value for x in app.success))
+            app.selectbox[0].set_value('Premier League').run()
+            self.assertFalse(app.exception)
+            self.assertTrue(has_notice())
+            app.selectbox[0].set_value('All five leagues').run()
+            self.assertTrue(has_notice())
+
     @patch('psycopg.connect')
     def test_invalid_league_never_reaches_database(self, connect):
         with self.assertRaises(ValueError):
