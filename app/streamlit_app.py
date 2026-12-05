@@ -143,7 +143,8 @@ show_data()
 
 st.header("Assistant")
 if signed_in():
-    st.write("Your Week 5 chatbot goes here, and your Week 6 agent after it.")
+    from app.chat_ui import show_chat
+    show_chat()
     if st.button("Sign out"):
         st.session_state["signed_in"] = False
         st.rerun()
