@@ -1,5 +1,34 @@
 # BSAD 6153 Project: Football 2026/27
 
+## Milestone 5 chatbot
+
+Signed-out visitors retain the data views. The Assistant requires `APP_PASSWORD`.
+Set `OPENROUTER_API_KEY` and `APP_PASSWORD` in local `.env` and privately in Render's
+environment settings. Never commit their values. Use an OpenRouter project key
+with a **$0 credit limit**, no purchased credits and no payment card. The default
+model is `nvidia/nemotron-3.5-lightning:free`; optional `OPENROUTER_MODEL` must name
+a `:free` model. Free providers may log public inputs; do not enter personal data.
+
+Run the app with `python -m streamlit run app/streamlit_app.py`. Chat uses five
+fixed-query tools as `app_reader`, automatic per-league freshness checks, bounded
+output and session length, a code-generated source footer, and expandable traces.
+It does not place bets or modify data. Evaluations show inaccuracies in generated
+source claims and explanations; inspect the trace and do not rely on it for decisions.
+
+`python evals/run_evals.py` calls the same chatbot and saves references and traces.
+The completed graded file is `evals/results/m5.csv`; **do not overwrite it**.
+For a new experiment use `--output evals/results/m5_new.csv`; this consumes free
+request quota. The runner leaves new grades blank for human judgment.
+
+- [Chatbot rules and five manual tests](docs/chatbot_rules.md)
+- [Evaluation report and limitations](docs/eval_m5.md)
+- [AI review log](docs/milestone5_ai_review.md)
+- [Readable question reviews](evals/review/Q01.md)
+
+Validation: `python -m unittest app.test_chatbot app.test_current_season
+evals.test_check_reference ingest.test_sync ingest.test_football_fetch
+ingest.test_football_data` (one command); `python evals/check_reference.py --validate-only`.
+
 ## Default website and assignment data
 
 The website and `db/queries.sql` / `evals/golden_questions.csv` now use only
