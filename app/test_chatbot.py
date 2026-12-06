@@ -1,4 +1,6 @@
 import unittest
+import json
+import requests
 from pathlib import Path
 from unittest.mock import patch, Mock
 from app.chat_tools import run_tool
@@ -6,6 +8,24 @@ from app.chatbot import ask
 
 
 class ChatSafetyTests(unittest.TestCase):
+    @patch.dict('os.environ', {'OPENROUTER_API_KEY':'fake','OPENROUTER_MODEL':'example:free'})
+    @patch('app.chatbot.requests.get')
+    def test_connection_diagnostics_never_expose_exception_details(self, get):
+        for error, category in [
+            (requests.exceptions.InvalidHeader, 'invalid_header'),
+            (requests.exceptions.ProxyError, 'proxy_error'),
+            (requests.exceptions.SSLError, 'tls_error'),
+            (requests.exceptions.Timeout, 'timeout'),
+            (requests.exceptions.ConnectionError, 'connection_error'),
+        ]:
+            with self.subTest(category=category):
+                get.side_effect = error('secret-key-and-private-proxy')
+                result = ask('hello')
+                self.assertEqual(result['connection_diagnostic'],
+                                 {'stage':'key_verification', 'category':category})
+                self.assertNotIn('secret-key-and-private-proxy', json.dumps(result))
+                self.assertEqual(result['tool_calls'], [])
+
     @patch.dict('os.environ', {'APP_DATABASE_URL':'', 'APP_PASSWORD':'test-only-password'})
     def test_password_gate_and_signed_in_chat(self):
         from streamlit.testing.v1 import AppTest

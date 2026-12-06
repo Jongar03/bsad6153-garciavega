@@ -63,6 +63,7 @@ def ask(question, message_count=0):
     if not key or not model.endswith(':free'):
         return finish('A free-model API connection must be configured before chatting.', 'configuration')
     headers = {'Authorization': 'Bearer '+key, 'Content-Type': 'application/json'}
+    request_stage = 'key_verification'
     try:
         # Fail closed unless the project key itself has a zero-dollar cap.
         check = requests.get(BASE+'/key', headers=headers, timeout=20)
@@ -79,6 +80,7 @@ def ask(question, message_count=0):
                     {'role': 'user', 'content': question}]
         for step in range(MAX_STEPS):
             started = time.monotonic()
+            request_stage = 'chat_completion'
             response = requests.post(BASE+'/chat/completions', headers=headers, timeout=90,
                 json={'model': model, 'messages': messages, 'tools': TOOLS,
                       'max_tokens': MAX_TOKENS, 'temperature': 0,
@@ -127,7 +129,23 @@ def ask(question, message_count=0):
                 trace.append(entry)
                 messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps(entry['result'])})
         return finish('The response needed too many steps. Please ask a narrower question.', 'limit')
-    except requests.RequestException:
+    except requests.RequestException as exc:
+        # Exception messages may contain credentials, headers or proxy URLs.
+        # Only expose an allowlisted category and the operation that failed.
+        categories = (
+            (requests.exceptions.InvalidHeader, 'invalid_header'),
+            (requests.exceptions.InvalidSchema, 'invalid_connection_scheme'),
+            (requests.exceptions.InvalidURL, 'invalid_connection_url'),
+            (requests.exceptions.ProxyError, 'proxy_error'),
+            (requests.exceptions.SSLError, 'tls_error'),
+            (requests.exceptions.Timeout, 'timeout'),
+            (requests.exceptions.ConnectionError, 'connection_error'),
+        )
+        result['connection_diagnostic'] = {
+            'stage': request_stage,
+            'category': next((label for kind, label in categories if isinstance(exc, kind)),
+                             'request_error'),
+        }
         return finish('The AI service could not be reached. Please try again later.', 'connection_error')
     except (KeyError, ValueError, TypeError, IndexError):
         return finish('The provider returned an unexpected response. Please try again later.', 'api_error')
