@@ -1,0 +1,12 @@
+{
+  "verification": "Assistant-run SQL only; student UI comparison pending",
+  "database_role": "app_reader",
+  "results": {
+    "captured_at_utc": "2026-11-30 16:12:57.310534",
+    "last_successful_sync_utc": "2026-11-30 08:46:09.705586",
+    "all_five_matches": 1752,
+    "all_five_finished": 593,
+    "premier_league_matches": 380,
+    "premier_league_finished": 120
+  }
+}

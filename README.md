@@ -1,5 +1,55 @@
 # BSAD 6153 Project: Football 2026/27
 
+## Milestone 5 chatbot
+
+Signed-out visitors retain the data views. The Assistant requires `APP_PASSWORD`.
+Set `OPENROUTER_API_KEY` and `APP_PASSWORD` in local `.env` and privately in Render's
+environment settings. Never commit their values. Use an OpenRouter project key
+with a **$0 credit limit**, no purchased credits and no payment card. The default
+model is `nvidia/nemotron-3.5-lightning:free`; optional `OPENROUTER_MODEL` must name
+a `:free` model. Free providers may log public inputs; do not enter personal data.
+
+Run the app with `python -m streamlit run app/streamlit_app.py`. Chat uses five
+fixed-query tools as `app_reader`, automatic per-league freshness checks, bounded
+output and session length, a code-generated source footer, and expandable traces.
+It does not place bets or modify data. Evaluations show inaccuracies in generated
+source claims and explanations; inspect the trace and do not rely on it for decisions.
+
+`python evals/run_evals.py` calls the same chatbot and saves references and traces.
+The completed graded file is `evals/results/m5.csv`; **do not overwrite it**.
+For a new experiment use `--output evals/results/m5_new.csv`; this consumes free
+request quota. The runner leaves new grades blank for human judgment.
+
+- [Chatbot rules and five manual tests](docs/chatbot_rules.md)
+- [Evaluation report and limitations](docs/eval_m5.md)
+- [AI review log](docs/milestone5_ai_review.md)
+- [Readable question reviews](evals/review/Q01.md)
+
+Validation: `python -m unittest app.test_chatbot app.test_current_season
+evals.test_check_reference ingest.test_sync ingest.test_football_fetch
+ingest.test_football_data` (one command); `python evals/check_reference.py --validate-only`.
+
+## Milestone 4 website
+
+Public website: https://bsad6153-garciavega.onrender.com/
+
+The milestone-4 PR adds a banner based on completed, successful, non-dry-run
+sync_runs records and passes the league selector to SQL as a bound parameter.
+The Milestone 5 branch includes these existing production dashboard improvements.
+The banner warns after the 12-hour refresh target; FRESHNESS_HOURS=24 is the
+separate incident threshold. Current-season checkpoints guard against a recent
+historical-provider run masking stale data.
+
+Reads use st.cache_data with a **600-second TTL**, keyed by league selection.
+Ten minutes is shorter than the 12-hour sync interval: a longer TTL could hide
+new results, while a very short TTL would send unnecessary requests to Supabase.
+Numbers can lag the database by up to this cache period, in addition to provider
+and polling delays. Render Free may take about a minute to wake after inactivity.
+The website uses only APP_DATABASE_URL with app_reader and read-only transactions.
+
+Local run: `.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`.
+Verification: `docs/app_verification.md`; student-review draft: `docs/code_tour.md`.
+
 ## Default website and assignment data
 
 The website and `db/queries.sql` / `evals/golden_questions.csv` now use only
@@ -198,3 +248,11 @@ Current data provided by [football-data.org](https://www.football-data.org/). Hi
 - Key expiry: keys can expire or be revoked, so the agent should fail with a clear message, and the key stays in .env, never in Git.
 - Data volume: five leagues over several seasons is a lot of data, so raw files stay out of Git and the agent fetches only what is new.
 - Terms of service: my data dictionary shows that storage and commercial-use terms are partly unclear, so I will use the data only for personal study and re-check the terms before expanding.
+
+### Assistant sign-in setup (Week 5)
+
+Until sign-in is configured, visitors see "Assistant coming in Week 5."
+When implementing the assistant, set APP_PASSWORD privately in the local .env
+and the Render service environment settings. Never commit the password.
+Public football views do not require sign-in. Configuring the password enables
+the existing sign-in form; it does not implement the chatbot itself.

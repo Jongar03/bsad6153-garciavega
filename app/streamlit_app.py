@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import football_queries as queries
-import pandas as pd
+from app.dashboard_data import fetch_dashboard, freshness_message
 from datetime import datetime, timezone
 
 import psycopg
@@ -28,64 +28,55 @@ from dotenv import load_dotenv
 # Locally, secrets come from .env. On Render they come from the service's environment settings.
 load_dotenv()
 
-# Your Week 3 freshness guarantee: older data than this triggers a visible warning.
+# Incident threshold; the separate 12-hour polling target triggers an earlier warning.
 FRESHNESS_HOURS = float(os.environ.get("FRESHNESS_HOURS", "24"))
 
 st.set_page_config(page_title="Football 2026/27", page_icon=":soccer:", layout="wide")
 
 
 @st.cache_data(ttl=600)
-def load_dashboard():
-    with psycopg.connect(os.environ["APP_DATABASE_URL"], connect_timeout=10) as conn:
-        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        conn.execute("SET LOCAL statement_timeout = '30s'")
-        conn.execute("SET LOCAL TIME ZONE 'UTC'")
-        result = {}
-        for name, query in (("coverage", queries.COVERAGE), ("fixtures", queries.FIXTURES),
-                            ("form", queries.FORM), ("freshness", queries.FRESHNESS)):
-            cursor = conn.execute(query)
-            result[name] = pd.DataFrame(cursor.fetchall(), columns=[c.name for c in cursor.description])
-        return result
+def load_dashboard(league_id=None):
+    # The selection is a cache key and a bound SQL parameter in the data layer.
+    return fetch_dashboard(league_id)
 
 
 def show_data():
     if not os.environ.get("APP_DATABASE_URL"):
         st.info("The data connection is not configured yet.")
         return
+    banner = st.empty()
+    choice = st.selectbox("League", ["All five leagues", *queries.LEAGUES.values()])
+    selected = next((k for k, v in queries.LEAGUES.items() if v == choice), None)
     try:
-        data = load_dashboard()
-    except psycopg.Error:
-        st.warning("The data is unavailable right now. Please try again shortly.")
+        data = load_dashboard(selected)
+    except (psycopg.Error, ValueError):
+        banner.warning("The data is unavailable right now. Please try again shortly.")
         return
-    coverage, fresh = data["coverage"], data["freshness"]
-    expected = set(queries.LEAGUES)
-    if set(coverage["league_id"]) != expected or set(fresh["league_id"]) != expected:
-        st.warning("2026/27 coverage or refresh history is missing for one or more leagues.")
-    if not fresh.empty:
-        oldest = min(fresh["last_success_at"])
-        age = (datetime.now(timezone.utc) - oldest).total_seconds() / 3600
-        message = f"Oldest league refresh: {oldest:%Y-%m-%d %H:%M} UTC. Updates twice daily."
-        if age > FRESHNESS_HOURS:
-            st.warning(message + " Data may be out of date.")
-        else:
-            st.success(message)
+    level, message = freshness_message(data, FRESHNESS_HOURS)
+    getattr(banner, level)(message)
+    coverage = data["coverage"]
     if coverage.empty:
         st.info("No 2026/27 matches have been loaded yet.")
         return
-    choice = st.selectbox("League", ["All five leagues", *queries.LEAGUES.values()])
-    selected = next((k for k, v in queries.LEAGUES.items() if v == choice), None)
     fixtures = data["fixtures"]
     form = data["form"]
-    if selected is not None:
-        fixtures = fixtures[fixtures.league_id == selected]
-        league_name = coverage.loc[coverage.league_id == selected, "league"].iloc[0] if selected in set(coverage.league_id) else None
-        form = form[form.league == league_name]
     left, right = st.columns(2)
     left.metric("Season matches", len(fixtures))
     right.metric("Finished matches", int((fixtures.status == 'FT').sum()))
     st.subheader("Results and fixtures")
     view = st.radio("Match view", ["Results", "Upcoming fixtures", "All season matches"], horizontal=True)
     shown = fixtures.copy()
+    teams = sorted(set(fixtures.home_team.dropna()) | set(fixtures.away_team.dropna()))
+    team = st.selectbox("Team", ["All teams", *teams], key=f"team_{selected}")
+    if team != "All teams":
+        shown = shown[(shown.home_team == team) | (shown.away_team == team)]
+        opponents = sorted((set(shown.home_team) | set(shown.away_team)) - {team})
+        opponent = st.selectbox("Opponent", ["All opponents", *opponents], key=f"opponent_{selected}_{team}")
+        if opponent != "All opponents":
+            shown = shown[(shown.home_team == opponent) | (shown.away_team == opponent)]
+    st.caption("Team and opponent filter this match table only, in either home/away order. "
+               "Choose All season matches to include both results and scheduled meetings. "
+               "Season totals and form below remain for the selected league.")
     if view == "Results":
         shown = shown[shown.status == 'FT'].sort_values('kickoff_utc', ascending=False)
     elif view == "Upcoming fixtures":
@@ -106,7 +97,8 @@ def show_data():
         st.info("No completed matches with known scores are available for this selection.")
     else:
         st.dataframe(form.drop(columns=['team_id']), hide_index=True, width='stretch')
-    if int(coverage.missing_final_scores.sum()):
+    notice_coverage = coverage if selected is None else coverage[coverage.league_id == selected]
+    if int(notice_coverage.missing_final_scores.sum()):
         st.warning("Some finished matches have missing scores and are excluded from form calculations.")
 
 
@@ -121,7 +113,7 @@ def signed_in():
         return True
     expected = os.environ.get("APP_PASSWORD", "")
     if not expected:
-        st.info("Sign-in isn't set up yet. Add APP_PASSWORD to your environment (Week 5).")
+        st.info("Assistant coming in Week 5.")
         return False
     with st.form("sign_in"):
         attempt = st.text_input("Password", type="password")
@@ -135,15 +127,16 @@ def signed_in():
     return False
 
 
-st.title("European football Â· 2026/27")
-st.caption("Compare results, upcoming fixtures and recent form across Europeâ€™s five major leagues.")
+st.title("European football - 2026/27")
+st.caption("Compare results, upcoming fixtures and recent form across the five major European leagues.")
 st.caption("Data provided by [football-data.org](https://www.football-data.org). Scores may be delayed.")
 
 show_data()
 
 st.header("Assistant")
 if signed_in():
-    st.write("Your Week 5 chatbot goes here, and your Week 6 agent after it.")
+    from app.chat_ui import show_chat
+    show_chat()
     if st.button("Sign out"):
         st.session_state["signed_in"] = False
         st.rerun()

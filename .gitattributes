@@ -1,0 +1,4 @@
+# Preserve model responses verbatim, including Markdown's trailing-space line breaks.
+# These large evidence files can be expanded explicitly in GitHub review.
+evals/results/m5*.csv -whitespace linguist-generated=true
+evals/review/** -whitespace linguist-generated=true
