@@ -19,3 +19,17 @@ No concrete discrepancy was identified in the principal Q10, Q11 and Q14 values 
 Broad all-team statistical tables are now rendered directly from SQL rows, retaining every row and the measured counts. The LLM only selects the read tool; it does not rewrite those tables. This also removes the second model call and prevents the demonstrated output-length failure. Other tool results now include the actual envelope row_count, an explicitly named max_rows cap, calculated oldest_age_hours and precise window descriptions. Prompt instructions forbid invented stadiums, first-scorer tables and match sequences from aggregates.
 
 Fixing commit: `61dced9`. The affected reruns are in `evals/results/m6_golden_fixed.csv`. Q06 changes from a length-limit response (46.062 seconds, two model calls, no answer table) to a complete 192-row SQL table (17.157 seconds, one model call). Q01/Q02/Q04/Q05/Q15 now render all 96 rows and use code-generated source counts. These are objective rendering checks, not student grades. Q07/Q08/Q09 were also rerun after metadata and refusal-prompt changes. Residual natural-language answers still require human review; clearer metadata is not a proof of factual correctness.
+
+## Final student-graded snapshot
+
+Jonathan graded all 15 retained answers after reviewing compact answer/reference comparisons in chat. Nine received full credit (eight correct and one declined_correctly); six received partial credit. No grades were inferred by code. The partial cases are:
+
+| Question | Remaining issue | Cause |
+|---|---|---|
+| Q03 | Adds stadium names not established by the reference. | Answered beyond the data |
+| Q07 | Correctly refuses injury speculation but omits the requested player/source follow-up. | Incomplete response to missing data |
+| Q09 | Refuses causal attribution but claims two losses; three wins and ten points in five games imply one draw and one loss. | Model misreading a correct aggregate result |
+| Q10 | Correct totals but omits finished/scheduled breakdown. | Model omitting part of a correct tool result |
+| Q12, Q13 | Correct statistics but calls the 24-hour freshness threshold the actual data age. | Model misreading a correct result |
+
+These retained errors are disclosed rather than silently editing saved responses. The targeted reruns already completed after `61dced9` are preserved; grading did not trigger repeat evaluations. Weighted accuracy rose from 60.0% to 80.0%, strict accuracy from 26.7% to 60.0%, and fully credited should-decline handling remained 1/3. Q07 and Q09 handled the principal refusal but were partial overall. This metric is an exact-grade count, not a claim that the other two made the prohibited causal/injury assertion.

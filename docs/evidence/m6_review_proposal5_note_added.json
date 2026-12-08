@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-08T13:44:33.317297+00:00",
+  "authorization": "Jonathan explicitly requested adding the approved note in chat",
+  "proposal_id": 5,
+  "status": "accepted",
+  "reviewed_at": "2026-12-08 13:42:50.899185+00:00",
+  "reviewer_note": "Useful shortlist because it shows which teams performed well in their last five games and includes their points and goals to support further review.",
+  "changed_fields": [
+    "reviewer_note"
+  ]
+}

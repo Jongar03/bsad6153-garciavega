@@ -16,7 +16,7 @@ from football_queries import LEAGUES
 load_dotenv()
 MAX_STEPS = 8
 MAX_SECONDS = 120
-MAX_TOKENS = 1000
+MAX_TOKENS = 4096  # Includes provider reasoning tokens as well as visible JSON.
 ANGLES = {
     'results': 'Review the results and sample size before drawing conclusions.',
     'attack': 'Review goals scored alongside the opponents and match dates.',
@@ -133,10 +133,12 @@ def execute(run_id, league, team, progress=None):
         response = requests.post(BASE+'/chat/completions', headers=headers, timeout=(5, 45), json={
             'model': model, 'messages': [{'role': 'system', 'content': prompt},
                                         {'role': 'user', 'content': json.dumps(candidates)}],
-            'temperature': 0, 'max_tokens': MAX_TOKENS, 'response_format': {'type': 'json_object'},
+            'temperature': 0, 'max_tokens': MAX_TOKENS,
             'provider': {'allow_fallbacks': False, 'require_parameters': True,
                          'max_price': {'prompt': 0, 'completion': 0}}})
         if response.status_code != 200:
+            step('model_review_angles', 'Provider rejected the completion; no proposal may be saved.',
+                 {'http_status': response.status_code})
             raise ValueError(f'Free provider returned HTTP {response.status_code}; no retry or paid fallback')
         body = response.json()
         usage = body.get('usage', {})

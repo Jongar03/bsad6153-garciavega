@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-08T13:43:55.795067+00:00",
+  "proposal_id": 5,
+  "status": "accepted",
+  "reviewed_at": "2026-12-08 13:42:50.899185+00:00",
+  "reviewer_note": "",
+  "changed_fields": [
+    "status",
+    "reviewed_at",
+    "reviewer_note"
+  ]
+}

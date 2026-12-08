@@ -4,15 +4,15 @@
 
 | Measure | Milestone 5 | Milestone 6 |
 |---|---|---|
-| Golden accuracy (partial = half credit) | 60.0% | Pending student grades (0/15) |
-| Strict golden accuracy | 26.7% | Pending student grades (0/15) |
-| Should-decline handling | 1/3 | Pending student grades (0/15) |
-| Agent task success | Not implemented | Pending live agent runs |
-| Agent outcome consistency | Not implemented | Pending live agent runs |
+| Golden accuracy (partial = half credit) | 60.0% | 80.0% |
+| Strict golden accuracy | 26.7% | 60.0% |
+| Should-decline handling | 1/3 | 1/3 |
+| Agent task success | Not implemented | 6/6 |
+| Agent outcome consistency | Not implemented | 3/3 task pairs |
 | Average cost per question | $0.000000 | $0.000000 |
-| Average cost per agent run | Not implemented | Pending live agent runs |
+| Average cost per agent run | Not implemented | $0.000000 |
 | Question median / maximum time | 21.219s / 52.625s | 16.047s / 23.859s |
-| Agent median / maximum time | Not implemented | Pending live agent runs |
+| Agent median / maximum time | Not implemented | 39.305s / 65.688s |
 
 ## Method and limits
 
@@ -24,7 +24,9 @@ The database refreshed between M5 and M6. Changed football statistics are not th
 
 ## Changes and failure analysis
 
-See `docs/m6_failure_analysis.md` for concrete discrepancies, their categories, the fixing commit, and before/after checks. The fixed shortlist workflow was introduced in commit `88c25a7`. Student grading and live-agent evidence remain pending wherever marked above.
+See `docs/m6_failure_analysis.md` for concrete discrepancies, their categories, the fixing commit, and before/after checks. The fixed shortlist workflow was introduced in commit `88c25a7`. All 15 student grades and six live task results are recorded. The measured rendering improvement is tied to 61dced9; the provider compatibility/token fix is documented with actual before/after traces in docs/agent_traces.md. Database changes and retained initial answers prevent attributing the full accuracy or latency change to a single commit.
+
+Should-decline handling counts only declined_correctly grades. Q07 and Q09 received partial credit despite refusing the principal unsupported claim, because of a missing follow-up and an incorrect outcome inference respectively. Thus 1/3 is full-credit handling, not the raw refusal rate.
 
 ## Review files
 

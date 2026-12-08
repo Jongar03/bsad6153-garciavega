@@ -55,14 +55,25 @@ def check(result, task):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,default=ROOT/'evals/results/m6.csv')
+    parser.add_argument('--resume',action='store_true',help='Append only missing task/repeat pairs; preserve existing results.')
     args=parser.parse_args()
     args.output.parent.mkdir(exist_ok=True,parents=True)
     tasks=list(csv.DictReader((ROOT/'evals/agent_tasks.csv').open(encoding='utf-8')))
-    with args.output.open('x',encoding='utf-8',newline='') as file:
+    finished=set()
+    if args.resume and args.output.exists():
+        existing=list(csv.DictReader(args.output.open(encoding='utf-8')))
+        valid={(task['id'],str(repeat)) for task in tasks for repeat in (1,2)}
+        finished={(r['id'],r['repeat']) for r in existing}
+        if len(finished)!=len(existing) or not finished<=valid:
+            parser.error('Existing results contain duplicate or unknown task/repeat pairs')
+    with args.output.open('a' if args.resume else 'x',encoding='utf-8',newline='') as file:
         writer=csv.DictWriter(file,fieldnames=['id','repeat','run_id','status','success','checks','cost_usd','response_seconds','proposal_id','trace'])
-        writer.writeheader()
+        if file.tell() == 0:
+            writer.writeheader()
         for task in tasks:
             for repeat in (1,2):
+                if (task['id'],str(repeat)) in finished:
+                    continue
                 result=run_agent(task['league'],task['team'])
                 checks=check(result,task)
                 writer.writerow(dict(id=task['id'],repeat=repeat,run_id=result['run_id'],status=result['status'],
