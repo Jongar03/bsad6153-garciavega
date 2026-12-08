@@ -2,6 +2,7 @@
 
 ## Workspace and completed work
 
+- Draft PR created and verified: https://github.com/Jongar03/bsad6153-garciavega/pull/13, targeting `codex/milestone5-chatbot`. Branch pushed through `4593295`. No merge or deployment performed. GitHub CI has not yet been checked.
 - Authoritative checkout: `C:/Users/HP-00/Desktop/BSAD/outputs/milestone6`, branch `milestone-6`, based on `codex/milestone5-chatbot` (`92e89f5`). Root workspace contains pre-existing work; do not overwrite or reset it.
 - Initial implementation commit `88c25a7`; SQL-table/evidence fix commit `61dced9`.
 - Created the actual Supabase tables and restricted grants with `scripts/setup_agent_db.py`. No passwords changed. Owner connection verified, freshness initially valid (five league checkpoints on December 7 at about 08:40 UTC).
