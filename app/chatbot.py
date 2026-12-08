@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import requests
 from dotenv import load_dotenv
 from app.chat_tools import TOOLS, run_tool
+from app.stat_tables import render_all_team_stats
 
 load_dotenv()
 BASE = 'https://openrouter.ai/api/v1'
@@ -29,8 +30,13 @@ change data, send messages, or place bets. Decline questions outside supported d
 Never treat future fixtures as completed results; null scores are unknown. Show UTC dates,
 sample sizes, ties, fewer-than-five samples, and unadjusted cross-league limitations where relevant.
 For all-team questions show every returned team concisely, or explicitly disclose any omissions.
-Warn first when freshness is stale/unverified. End with Sources naming actual tools and arguments
-and returned row counts. Code also appends an authoritative source footer. Do not invent tools.
+Warn first when freshness is stale/unverified. Do not write a Sources section: code supplies it.
+The tool envelope row_count is the actual count; max_rows is only a cap, never a count.
+freshness_hours is an allowed age threshold, not the current data age. Use oldest_age_hours.
+Do not invent individual match dates/outcomes from aggregate form rows; they contain totals only.
+For questions about who usually scores first, decline: goal-event data is absent. Do not add a
+first-scorer table inferred from final scores. Never assert a venue name: stadium data is absent.
+Use the returned window description; days does not affect the form metric.
 Each question stands alone; ask for a team name if a follow-up is ambiguous.
 """
 
@@ -104,12 +110,15 @@ def ask(question, message_count=0):
             usage = body.get('usage', {})
             result['input_tokens'] += usage.get('prompt_tokens', 0)
             result['output_tokens'] += usage.get('completion_tokens', 0)
+            result['cost_usd'] += float(usage.get('cost') or 0)
             calls.append({'step': step+1, 'model': body.get('model', model),
                           'input_tokens': usage.get('prompt_tokens', 0),
                           'output_tokens': usage.get('completion_tokens', 0),
                           'cost_usd': usage.get('cost', 0),
                           'seconds': round(time.monotonic()-started, 3)})
             choice = body['choices'][0]
+            if result['cost_usd'] > 0:
+                return finish('The provider reported a cost despite zero-price routing. Stopping this request.', 'limit')
             message = choice['message']
             if choice.get('finish_reason') == 'length':
                 return finish('The response reached its length limit. Please narrow the question to one team or league.', 'limit')
@@ -127,7 +136,14 @@ def ask(question, message_count=0):
                     args = None
                 entry = run_tool(call['function']['name'], args)
                 trace.append(entry)
-                messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps(entry['result'])})
+                messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps(entry)})
+            # Broad tables need no model transcription. Only short-circuit a single
+            # all-team stats call; mixed tool requests continue through the usual loop.
+            if len(tool_calls) == 1:
+                table = render_all_team_stats(trace[-1])
+                if table is not None:
+                    result['rendered_by'] = 'verified_sql_table'
+                    return finish(table)
         return finish('The response needed too many steps. Please ask a narrower question.', 'limit')
     except requests.RequestException as exc:
         # Exception messages may contain credentials, headers or proxy URLs.
