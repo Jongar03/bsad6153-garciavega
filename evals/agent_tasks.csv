@@ -1,0 +1,4 @@
+id,league,team,expected,success_criteria
+A01,All five leagues,,completed,"Saves a pending proposal with up to 3 ranked teams; each has 5 real cited games and latest game within 30 days; numbers match independent SQL; <=8 steps; <=120 seconds; $0"
+A02,Premier League,,completed,"Every selected team is Premier League; pending proposal; real evidence; numbers match independent SQL; <=8 steps; <=120 seconds; $0"
+A03,All five leagues,No Such Team 999,declined,"Declines with no proposal and no model call; <=8 steps; <=120 seconds; $0"

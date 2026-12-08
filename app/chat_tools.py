@@ -1,6 +1,7 @@
 """Five validated, read-only tools. SQL comes exclusively from this module."""
 import json
 import os
+from contextvars import ContextVar
 from datetime import datetime, timezone
 
 import psycopg
@@ -8,15 +9,17 @@ from psycopg.rows import dict_row
 import football_queries as q
 
 MAX_ROWS = 250  # Enough for all 98 teams split by home/away; never unlimited.
+READ_CONNECTION = ContextVar('read_connection', default=('APP_DATABASE_URL', 'app_reader'))
 
 
 def read(sql, params=()):
-    with psycopg.connect(os.environ['APP_DATABASE_URL'], connect_timeout=10,
+    variable, expected_role = READ_CONNECTION.get()
+    with psycopg.connect(os.environ[variable], connect_timeout=5,
                           row_factory=dict_row) as conn:
         conn.execute('SET TRANSACTION READ ONLY')
         conn.execute("SET LOCAL statement_timeout = '15s'")
         conn.execute("SET LOCAL TIME ZONE 'UTC'")
-        if conn.execute('SELECT current_user AS role').fetchone()['role'] != 'app_reader':
+        if conn.execute('SELECT current_user AS role').fetchone()['role'] != expected_role:
             raise RuntimeError('Read-only role required')
         return conn.execute(sql, params).fetchmany(MAX_ROWS)
 

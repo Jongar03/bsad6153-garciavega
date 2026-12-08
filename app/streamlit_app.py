@@ -135,6 +135,8 @@ show_data()
 
 st.header("Assistant")
 if signed_in():
+    from app.agent_ui import show_agent
+    show_agent()
     from app.chat_ui import show_chat
     show_chat()
     if st.button("Sign out"):
