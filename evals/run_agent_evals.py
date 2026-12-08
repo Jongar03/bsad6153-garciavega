@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT))
 from dotenv import load_dotenv
 load_dotenv(ROOT/'.env')
 load_dotenv(ROOT.parents[1]/'.env')
-from app.agent import run_agent
+from app.agent import run_agent, DATABASE_LEAGUE_NAMES
 from app.agent_store import connection
 
 
@@ -30,7 +30,7 @@ def check(result, task):
         checks['pending']=proposal['status']=='pending'
         teams=proposal['evidence']['teams']
         checks['team_count']=1<=len(teams)<=3
-        checks['league_filter']=all(task['league']=='All five leagues' or r['league']==task['league'] for r in teams)
+        checks['league_filter']=all(task['league']=='All five leagues' or r['league']==DATABASE_LEAGUE_NAMES.get(task['league'],task['league']) for r in teams)
         for i,row in enumerate(teams):
             # Independent aggregation over the five latest source match rows, not tool output.
             reference=conn.execute('''WITH last_five AS (

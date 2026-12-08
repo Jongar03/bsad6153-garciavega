@@ -32,6 +32,43 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(agent.select_candidates([row()], 'Premier League', 'test fc', now)[1],1)
         incomplete = row(); incomplete['matches_counted']=4
         self.assertEqual(agent.select_candidates([incomplete], 'All five leagues', '', now)[1],0)
+        spanish=row(); spanish['league']='Primera Division'
+        self.assertEqual(agent.select_candidates([spanish], 'La Liga', '', now)[1],1)
+
+    @patch('app.agent.store.record_run')
+    @patch('app.agent.requests.post')
+    @patch('app.agent.run_tool')
+    @patch('app.agent.time.monotonic')
+    def test_deadline_stops_before_next_external_operation(self,clock,tool,post,record):
+        clock.side_effect=[0,111,111,111]
+        result=agent.execute(1,'All five leagues','')
+        self.assertEqual(result['status'],'limit')
+        tool.assert_not_called(); post.assert_not_called()
+
+    @patch('app.agent.store.connection')
+    @patch('app.agent.store.record_run')
+    @patch('app.agent.subprocess.run')
+    @patch('app.agent.store.create_run',return_value=1)
+    def test_parent_terminates_stalled_worker(self,create,process,record,connection):
+        import subprocess
+        process.side_effect=subprocess.TimeoutExpired('worker',120)
+        conn=connection.return_value.__enter__.return_value
+        conn.execute.return_value.fetchone.side_effect=[dict(steps=[],tokens_in=0,tokens_out=0,cost_usd=0),None]
+        result=agent.run_agent()
+        self.assertEqual(result['status'],'limit')
+        self.assertEqual(process.call_args.kwargs['timeout'],120)
+
+    @patch('app.agent_store.connection')
+    def test_review_only_updates_review_columns_and_pending_rows(self,connection):
+        from app.agent_store import review_proposal
+        conn=connection.return_value.__enter__.return_value
+        conn.execute.return_value.fetchone.return_value={'proposal_id':1}
+        self.assertTrue(review_proposal(1,'accepted','Reviewed evidence'))
+        sql,params=conn.execute.call_args.args
+        self.assertIn("AND status='pending'",sql)
+        self.assertNotIn('content=',sql)
+        self.assertNotIn('evidence=',sql)
+        self.assertEqual(params,('accepted','Reviewed evidence',1))
 
     @patch('app.agent.store.record_run')
     @patch('app.agent.store.save_proposal')

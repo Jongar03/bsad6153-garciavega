@@ -23,11 +23,13 @@ ANGLES = {
     'defence': 'Review goals conceded alongside the opponents and match dates.',
 }
 LEAGUE_NAMES = ['All five leagues', *LEAGUES.values()]
+DATABASE_LEAGUE_NAMES = {'La Liga': 'Primera Division'}
 
 
 def select_candidates(rows, league, team, now=None):
     now = now or datetime.now(timezone.utc)
-    rows = [r for r in rows if league == 'All five leagues' or r['league'] == league]
+    database_league = DATABASE_LEAGUE_NAMES.get(league, league)
+    rows = [r for r in rows if league == 'All five leagues' or r['league'] == database_league]
     if team:
         rows = [r for r in rows if r['team'].casefold() == team.casefold()]
     eligible = [r for r in rows if r['matches_counted'] == 5 and
