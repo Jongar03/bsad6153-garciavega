@@ -89,6 +89,8 @@ def get_team_stats(metric, team, days):
              'recent_goals': 'goals_scored DESC', 'form': 'points_per_match DESC, goals_scored DESC'}[metric]
     sql = q.scoped(f"""SELECT g.league, g.team_id, t.name AS team, {venue} AS venue,
         count(*) AS matches_counted, count(*) FILTER (WHERE goals_for>goals_against) AS wins,
+        count(*) FILTER (WHERE goals_for=goals_against) AS draws,
+        count(*) FILTER (WHERE goals_for<goals_against) AS losses,
         round(100.0*count(*) FILTER (WHERE goals_for>goals_against)/count(*),2) AS win_percent,
         sum(goals_for) AS goals_scored, sum(goals_against) AS goals_conceded,
         round(avg(goals_for),3) AS goals_per_match,
@@ -104,7 +106,7 @@ def get_team_stats(metric, team, days):
         '(PARTITION BY team_id ORDER BY match_date DESC, match_id DESC) AS game_number FROM games)')
     params = ((days,) if metric == 'recent_goals' else ()) + (team, f'%{team}%')
     return {'rows': read(sql, params), 'metric': metric, 'max_rows': MAX_ROWS,
-            'window': ('Last five completed games per team; days is ignored; individual outcomes are not returned.' if metric=='form'
+            'window': ('Last five completed games per team; days is ignored; wins, draws and losses are counted from final scores.' if metric=='form'
                        else f'Rolling {days} days ending at query time (UTC).' if metric=='recent_goals'
                        else 'All stored completed 2026/27 games, using the requested venue filter.'),
             'window_days': days if metric == 'recent_goals' else None}

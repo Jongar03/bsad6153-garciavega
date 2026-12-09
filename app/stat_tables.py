@@ -1,9 +1,11 @@
-"""Render broad statistical answers from verified rows without model transcription."""
+"""Render statistical tables and form answers without model transcription."""
 
 
 def render_all_team_stats(entry):
     args = entry.get('arguments', {})
-    if entry.get('error') or entry.get('tool') != 'get_team_stats' or args.get('team') != '':
+    if entry.get('error') or entry.get('tool') != 'get_team_stats':
+        return None
+    if args.get('team') != '' and args.get('metric') != 'form':
         return None
     rows = entry['result'].get('rows', [])
     if not rows:
@@ -25,9 +27,12 @@ def render_all_team_stats(entry):
                 ('goals_scored', 'Goals scored'), ('goals_conceded', 'Goals conceded'),
                 ('points', 'Points'), ('points_per_match', 'Points/game'),
                 ('first_match', 'First game UTC'), ('last_match', 'Last game UTC')]
+    if metric == 'form':
+        columns[4:4] = [('draws', 'Draws'), ('losses', 'Losses')]
     text = ['**Stored 2026/27 football statistics**', windows[metric],
             f"All {len(rows)} returned rows are shown below. Numbers are rendered directly from SQL results.",
             'Only known final scores are counted. Sample sizes differ; cross-league strength is not adjusted. '
+            'Historical form cannot guarantee a win or predict the next match. '
             'Equal metric values are ties, even when displayed on separate rows. '
             'Match IDs and full tool arguments are available in the trace.',
             '| '+' | '.join(label for _,label in columns)+' |',

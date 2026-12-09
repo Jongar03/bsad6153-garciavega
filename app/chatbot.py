@@ -137,8 +137,8 @@ def ask(question, message_count=0):
                 entry = run_tool(call['function']['name'], args)
                 trace.append(entry)
                 messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps(entry)})
-            # Broad tables need no model transcription. Only short-circuit a single
-            # all-team stats call; mixed tool requests continue through the usual loop.
+            # Render broad tables and single-team form directly from SQL, including
+            # explicit W/D/L and the five-match window, without model transcription.
             if len(tool_calls) == 1:
                 table = render_all_team_stats(trace[-1])
                 if table is not None:
