@@ -33,3 +33,6 @@ Comparison with my baseline: I used a lot of apps such as ESPN, OneFootball, and
 
 Correction to my home-wins observation: When I thought Barça led, I was looking at overall wins, not home wins. I don't know of any other reason. Next time, I will check a current, dated home/away breakdown, or run the query on the match results, before deciding which team leads.
 
+## Post-course intention — December 10, 2026
+
+Jonathan confirmed: “I’ll keep using the dashboard because the filters make football information easier to find. I’ll only use the chatbot and agent occasionally until they prove useful.” This records future intention, not additional completed decision sessions. The real-use count remains two.
