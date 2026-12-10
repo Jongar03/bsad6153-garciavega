@@ -1,5 +1,7 @@
 # Business case: football decision support
 
+[Download/view the three-page PDF](../output/pdf/business_case.pdf) · [AI review log](business_case_ai_review.md)
+
 Jonathan Garcia Vega · 10 December 2026 · Decision requested: keep piloting
 
 ## 1. Executive summary
