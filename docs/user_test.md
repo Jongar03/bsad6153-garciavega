@@ -56,7 +56,7 @@ On December 10, a read-only query using `app_reader` confirmed **proposal 8 / ru
 
 ## Access cleanup and submission status
 
-At 09:50 the transcript appears to announce signing out/stopping, but the wording is unclear; actual sign-out is not independently verified. On December 10 Jonathan explicitly confirmed that password rotation, redeployment and the old-password rejection check are **not yet done**. This is the remaining assignment cleanup action. No credentials are recorded here. Change APP_PASSWORD privately, restart/redeploy, and verify the previous temporary password fails; then record the actual completion date/time.
+At 09:50 the transcript appears to announce signing out/stopping, but the wording is unclear; the tester's sign-out is not independently verified. Jonathan initially reported cleanup outstanding on December 10 and subsequently confirmed it completed that day: **redeployment succeeded, the old temporary password was rejected, and the new password worked** after changing APP_PASSWORD. This records the owner's reported verification, not a separate assistant browser check. Exact time was not supplied. No credentials are stored in these notes. Temporary-access cleanup is complete on that reported evidence.
 
 Parts C–E of the [implementation brief](implementation_brief.md) incorporate this feedback. The original preflight failure and successful retest remain below as separate technical evidence; they are not substituted for classmate results.
 

@@ -61,7 +61,7 @@ The AI must **never place bets, transfer money, promise profit, invent injuries/
 
 ## 7. Implementation review status — December 10, 2026
 
-**Parts A–E now incorporate the available implementation, usage and first-time-test evidence. Temporary-access revocation remains incomplete.** David (DJ) Michaud tested the public app on December 9 in a 9:56 asynchronous recording. This review uses the timestamped transcript supplied on December 10, limited sampled video frames and a read-only check of proposal 8. It does not claim a continuous audiovisual review. The live revision was verified as `93da5ba` before the test. Sections 1–6 retain the original dated brief; sections 8–12 distinguish real decisions from evaluation/preflight/classmate test activity. Prepared with AI assistance. The separate M6 screencast/course submission has not been confirmed.
+**Parts A–E now incorporate the available implementation, usage and first-time-test evidence. Jonathan confirmed temporary-access revocation on December 10, 2026.** David (DJ) Michaud tested the public app on December 9 in a 9:56 asynchronous recording. This review uses the timestamped transcript supplied on December 10, limited sampled video frames and a read-only check of proposal 8. It does not claim a continuous audiovisual review. The live revision was verified as `93da5ba` before the test. Sections 1–6 retain the original dated brief; sections 8–12 distinguish real decisions from evaluation/preflight/classmate test activity. Prepared with AI assistance. The separate M6 screencast/course submission has not been confirmed.
 
 Deployment evidence: [fix commit](https://github.com/Jongar03/bsad6153-garciavega/commit/93da5ba1eb7fa95ec99c256646124fb67f098e97) and [public retest notes](user_test.md#post-deployment-retest--december-9-2026). The two chatbot retests reported $0 cost and 4.814 / 6.523 seconds. Agent run 19 saved pending proposal 7; its test rejection and note persisted. These technical successes are not additional real decisions, classmate observations, or a new golden-suite accuracy score.
 
@@ -175,9 +175,9 @@ David's test supports a narrower value hypothesis: **dated, consolidated data vi
 
 The original four-minute target is therefore an optimistic, unvalidated target rather than an achieved benefit. The strongest observed value remains the plain data views: they account for all recorded real uses, and the tester found them useful. Keep the bounded chatbot/agent optional, prioritize clearer controls, and measure comparable dashboard-only versus AI-assisted real sessions before claiming additional savings. The Business Case should state **value not yet demonstrated quantitatively**, with encouraging but limited usability evidence from one novice tester.
 
-### Submission and remaining cleanup
+### Submission and completed access cleanup
 
 - Assignment documents now contain Parts A–E, the three-task findings and closing answers. Submit the repository links to `docs/implementation_brief.md` and `docs/user_test.md`, and tester name **David (DJ) Michaud**.
-- **Temporary-access revocation outstanding:** Jonathan confirmed on December 10 that APP_PASSWORD has not yet been rotated/redeployed and the old password has not been checked. Complete these privately and record the actual outcome; do not mark the cleanup done in advance.
+- **Temporary-access revocation completed (owner-reported, December 10, 2026):** Jonathan confirmed successful redeployment after changing APP_PASSWORD, rejection of the old temporary password, and successful sign-in with the new password. Exact check time was not supplied. No credentials are recorded; this is Jonathan’s report, not a separate assistant browser verification.
 - Private-window results are recorded from Jonathan's December 9 report. Browser, exact time, displayed sync timestamp and screenshots were not supplied; do not invent them.
 - The test was asynchronous and shorter than the suggested 15 minutes; this deviation and transcript-verification limits remain disclosed. M6 screencast/course submission is separate and unconfirmed.
