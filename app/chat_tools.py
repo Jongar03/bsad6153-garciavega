@@ -1,6 +1,7 @@
 """Five validated, read-only tools. SQL comes exclusively from this module."""
 import json
 import os
+from contextvars import ContextVar
 from datetime import datetime, timezone
 
 import psycopg
@@ -8,15 +9,17 @@ from psycopg.rows import dict_row
 import football_queries as q
 
 MAX_ROWS = 250  # Enough for all 98 teams split by home/away; never unlimited.
+READ_CONNECTION = ContextVar('read_connection', default=('APP_DATABASE_URL', 'app_reader'))
 
 
 def read(sql, params=()):
-    with psycopg.connect(os.environ['APP_DATABASE_URL'], connect_timeout=10,
+    variable, expected_role = READ_CONNECTION.get()
+    with psycopg.connect(os.environ[variable], connect_timeout=5,
                           row_factory=dict_row) as conn:
         conn.execute('SET TRANSACTION READ ONLY')
         conn.execute("SET LOCAL statement_timeout = '15s'")
         conn.execute("SET LOCAL TIME ZONE 'UTC'")
-        if conn.execute('SELECT current_user AS role').fetchone()['role'] != 'app_reader':
+        if conn.execute('SELECT current_user AS role').fetchone()['role'] != expected_role:
             raise RuntimeError('Read-only role required')
         return conn.execute(sql, params).fetchmany(MAX_ROWS)
 
@@ -35,6 +38,7 @@ def get_data_freshness():
     stale = (len(rows) != 5 or any(t is None or not 0 <= (now-t).total_seconds()/3600 <= hours
                                 for t in stamps))
     return {'rows': rows, 'sync_runs': runs, 'stale_or_unverified': stale,
+            'oldest_age_hours': round(max((now-t).total_seconds()/3600 for t in stamps), 3) if stamps and all(stamps) else None,
             'freshness_hours': hours, 'checked_at': now,
             'note': 'Per-league checkpoints determine freshness; a global run alone does not prove coverage.'}
 
@@ -64,7 +68,7 @@ def get_matches(team, opponent):
         WHERE (h.name ILIKE %s AND a.name ILIKE %s) OR (h.name ILIKE %s AND a.name ILIKE %s)
         ORDER BY m.match_date, m.match_id LIMIT 50"""),
         (f'%{team}%', f'%{opponent}%', f'%{opponent}%', f'%{team}%'))
-    return {'rows': rows, 'limit': 50}
+    return {'rows': rows, 'max_rows': 50, 'available_fields_note': 'Final scores and fixtures only; no goal events, first-scorer field or stadium names.'}
 
 
 def get_team_stats(metric, team, days):
@@ -85,6 +89,8 @@ def get_team_stats(metric, team, days):
              'recent_goals': 'goals_scored DESC', 'form': 'points_per_match DESC, goals_scored DESC'}[metric]
     sql = q.scoped(f"""SELECT g.league, g.team_id, t.name AS team, {venue} AS venue,
         count(*) AS matches_counted, count(*) FILTER (WHERE goals_for>goals_against) AS wins,
+        count(*) FILTER (WHERE goals_for=goals_against) AS draws,
+        count(*) FILTER (WHERE goals_for<goals_against) AS losses,
         round(100.0*count(*) FILTER (WHERE goals_for>goals_against)/count(*),2) AS win_percent,
         sum(goals_for) AS goals_scored, sum(goals_against) AS goals_conceded,
         round(avg(goals_for),3) AS goals_per_match,
@@ -99,7 +105,10 @@ def get_team_stats(metric, team, days):
         ', games AS ('+q.GAMES+'), ranked AS (SELECT *, row_number() OVER '
         '(PARTITION BY team_id ORDER BY match_date DESC, match_id DESC) AS game_number FROM games)')
     params = ((days,) if metric == 'recent_goals' else ()) + (team, f'%{team}%')
-    return {'rows': read(sql, params), 'metric': metric, 'limit': MAX_ROWS,
+    return {'rows': read(sql, params), 'metric': metric, 'max_rows': MAX_ROWS,
+            'window': ('Last five completed games per team; days is ignored; wins, draws and losses are counted from final scores.' if metric=='form'
+                       else f'Rolling {days} days ending at query time (UTC).' if metric=='recent_goals'
+                       else 'All stored completed 2026/27 games, using the requested venue filter.'),
             'window_days': days if metric == 'recent_goals' else None}
 
 

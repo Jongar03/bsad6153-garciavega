@@ -26,7 +26,7 @@ class ChatSafetyTests(unittest.TestCase):
                 self.assertNotIn('secret-key-and-private-proxy', json.dumps(result))
                 self.assertEqual(result['tool_calls'], [])
 
-    @patch.dict('os.environ', {'APP_DATABASE_URL':'', 'APP_PASSWORD':'test-only-password'})
+    @patch.dict('os.environ', {'APP_DATABASE_URL':'', 'AGENT_DATABASE_URL':'', 'APP_PASSWORD':'test-only-password'})
     def test_password_gate_and_signed_in_chat(self):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(Path(__file__).with_name('streamlit_app.py')), default_timeout=20).run()

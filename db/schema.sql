@@ -42,4 +42,26 @@ CREATE TABLE IF NOT EXISTS public.match (
 -- Missing scores remain NULL; zero means a known score of zero goals.
 -- Audit defaults apply on insertion. Milestone 3 update logic must explicitly
 -- maintain last_updated_at while preserving first_seen_at.
+CREATE TABLE IF NOT EXISTS public.agent_runs (
+    run_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    started_at timestamptz NOT NULL DEFAULT now(),
+    finished_at timestamptz,
+    status text NOT NULL DEFAULT 'running'
+        CHECK (status IN ('running','completed','declined','failed','limit')),
+    goal text NOT NULL,
+    steps jsonb NOT NULL DEFAULT '[]'::jsonb,
+    tokens_in integer NOT NULL DEFAULT 0 CHECK (tokens_in >= 0),
+    tokens_out integer NOT NULL DEFAULT 0 CHECK (tokens_out >= 0),
+    cost_usd numeric NOT NULL DEFAULT 0 CHECK (cost_usd >= 0)
+);
+CREATE TABLE IF NOT EXISTS public.agent_proposals (
+    proposal_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    run_id bigint NOT NULL REFERENCES public.agent_runs(run_id),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    content text NOT NULL,
+    evidence jsonb NOT NULL,
+    status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','accepted','rejected')),
+    reviewed_at timestamptz,
+    reviewer_note text
+);
 COMMIT;

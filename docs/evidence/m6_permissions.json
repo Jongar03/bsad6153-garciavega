@@ -1,0 +1,30 @@
+[
+  {
+    "role": "agent_writer",
+    "sql": "DELETE FROM public.match WHERE false",
+    "sqlstate": "42501",
+    "passed": true,
+    "rolled_back": true
+  },
+  {
+    "role": "agent_writer",
+    "sql": "UPDATE public.agent_proposals SET status='accepted' WHERE false",
+    "sqlstate": "42501",
+    "passed": true,
+    "rolled_back": true
+  },
+  {
+    "role": "agent_writer",
+    "sql": "INSERT INTO public.agent_proposals(run_id,content,evidence,status) VALUES (0,'test','{}','accepted')",
+    "sqlstate": "42501",
+    "passed": true,
+    "rolled_back": true
+  },
+  {
+    "role": "app_reader",
+    "sql": "UPDATE public.agent_proposals SET content='tampered' WHERE false",
+    "sqlstate": "42501",
+    "passed": true,
+    "rolled_back": true
+  }
+]
