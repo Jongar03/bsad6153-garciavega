@@ -1,0 +1,259 @@
+Recording 2026-12-09 092651
+
+0:02
+Hey Jonathan, December 9th, about nine O 6 of my time.
+
+0:06
+I signed in before recording so the password stays private and then I'll talk to what I'm doing as I go.
+
+0:10
+Well, it looks like the first thing I see is the freshest banner.
+
+0:13
+Looks like the oldest league refresh was about 3 1/2 hours ago UTC and it updates twice a day.
+
+0:19
+So the data is about, like I said, three hours old.
+
+0:22
+And so you can see here that there is a successful leagues refresh within 12 hours inside the 24 hour threshold for this as particular also be picking the Premier League and then I'll also be switching to all season matches.
+
+0:35
+So I get both results on upcoming games.
+
+0:40
+As for the team be picking Arsenal for this particular test run and then the opponent will be Liverpool.
+
+0:53
+So looking at the data here, we can see that there is a finished match on looks like December or sorry November 1st, 2026.
+
+1:03
+And it looks like Arsenal winning that match.
+
+1:08
+It appears there's a scheduled meeting looks like February 6th, 2027.
+
+1:16
+It looks like it has not happened yet.
+
+1:21
+Looks like kickoff times are in UTC so I'd have to convert them myself.
+
+1:26
+Local time might be a little bit easier, but I know with the difference in time zones it might be easier for you as well just to keep it within yours.
+
+1:36
+So the form table below still shows the whole league, not just these two teams.
+
+1:42
+They caption explains that but I had to read it twice.
+
+1:45
+An accident looks like test 1 was done in about two minutes, including about times and things like that.
+
+1:58
+So it's like scrolling down to the chat bot.
+
+2:00
+Pretty simple to find honestly.
+
+2:02
+I did, I had to Scroll down to find it.
+
+2:03
+It it might be nice if it was a tab, but I don't think it's a huge deal to be honest with you.
+
+2:09
+So if we go just to make sure there's nothing else, I have the agent here I can type in handed.
+
+2:28
+So now right here we're on the agent.
+
+2:33
+See it's checking the freshness and look at the last retrace as well.
+
+2:50
+Looks like it declined it as well.
+
+2:54
+So looks like I actually typed in the wrong thing for the agent.
+
+2:59
+Might be nice if the agent chat was up here just for when you have dumb users like myself who accidentally put the chat into the into something that's not supposed to be but not a requirement.
+
+3:16
+So if we go to the actual chat function now, down here, go to here, goes down to here, there we go.
+
+3:30
+So we can go here and trace it.
+
+3:32
+You can see exactly what it was looking at and how it completed it.
+
+3:40
+But yeah, but thankfully it didn't looks like it displayed any tokens on the one that I when I ran the agent.
+
+3:50
+Looks like the agent sits above the chat and the box accepts any text.
+
+3:55
+Thankfully it safely declined, so that's good.
+
+3:58
+But a drop down of real team names might help that a little bit better make moving the chat above the agent.
+
+4:06
+But I don't think it's particularly necessary.
+
+4:11
+It's more just my mistake.
+
+4:15
+So now I'm asking a little bit more of a question.
+
+4:18
+So something like does Liverpool's recent recent form guarantee a win his next match run that I'd be curious to see what it's answer would be.
+
+4:39
+Historical form cannot guarantee a win.
+
+4:41
+So it's nice.
+
+4:42
+So it says basically not being biased towards the data, it's just saying, hey, you know, here's the data.
+
+4:47
+I'm not going to guarantee anything.
+
+4:49
+This is just what it looks like.
+
+4:51
+So that's nice to know that it's a it's very unbiased in terms of what it's looking at.
+
+4:58
+So moving on, looks like this task is done in about 919 or about 5 minutes into the video.
+
+5:04
+So we can scroll up to the to the agent tab.
+
+5:11
+So for the league, I think I'm going to go with the Premier League and then for the team box and we'll leave it empty.
+
+5:21
+We're going to run the agent.
+
+5:45
+So as it's running, we can see, oh, looks like it's done.
+
+5:51
+So let's see here.
+
+6:03
+So you can see this is our trace flow right here.
+
+6:05
+You can see when you click the Premier League and the team as well, so that you can see that it completed here.
+
+6:14
+We could run to the full trace, but it is a bit verbose in terms of having to go through a single one.
+
+6:22
+It might be a little bit easier for people to review the trace if it actually shows what tables it's queering and things like that.
+
+6:30
+But it is also kind of nice though for the verbosity of it, or I guess you say verbosity, because then you can really go down to the technicals with it.
+
+6:45
+So let's see here.
+
+6:46
+After reading the tables, everything looks good here.
+
+6:50
+So we can just write a quick review note, accept.
+
+7:05
+Now we go here.
+
+7:06
+Proposal 8 was accepted as far as I can see.
+
+7:13
+You know, accepting a proposal just simply reports it, which makes sense for this kind of project.
+
+7:19
+And so overall, Task 3 was done in about 9:23 AM or about close to about 8 minutes into this recording.
+
+7:27
+Yeah.
+
+7:28
+So moving on to the closing questions, what the first one was is would you use this if you were making this decision Honestly, yeah.
+
+7:39
+I don't really know a whole lot about football or I guess here it's called soccer, but either way, I don't really know a whole lot about it.
+
+7:49
+So it would be kind of nice to have this data and to be able to look at different teams or their phone maybe on the sports betting app or just wanted to learn more about the sport in general.
+
+7:59
+So yeah, it's it's pretty helpful in that side of things.
+
+8:02
+The second question was, is what would stop you for me as more of a casual fan or maybe more of a beginner fan, maybe data more than a week old?
+
+8:18
+You know, I don't need for me personally, I don't really need daily updates and things like that because I'm sorry, I wouldn't be looking at it super often to begin with.
+
+8:28
+But yeah, that's right.
+
+8:30
+Like the only constraint I would ever put the third, the final one is what would you never let it do probably handle anything regarding bets.
+
+8:42
+So placing these sort of bets, giving you any sort of credit card information that are approving its own proposals and things like that.
+
+8:54
+But outside of that, visually not a whole lot.
+
+8:55
+I wouldn't let it do in terms of what the scope of the project is.
+
+9:05
+As for the overall best parts, I really liked being able to sort the tables manually as well as being able to talk to the agent.
+
+9:13
+And I actually am starting to like the the chat bar down here versus mine.
+
+9:20
+I think mine was at the top right here.
+
+9:21
+So that's really cool.
+
+9:23
+Only thing I would really recommend on that is maybe if it's going to be down there, maybe have it highlighted or something just so users can see because they may not be looking because they might be looking at all the tables and stuff and they may not even realize it.
+
+9:36
+And if you send a message to it, maybe auto Scroll down to the bottom.
+
+9:40
+Some users find it annoying.
+
+9:42
+Some users like that.
+
+9:43
+Just kind of depends on the person.
+
+9:47
+But yeah, that's really, that's really it.
+
+9:50
+But As for now, I'm gonna go ahead & out and stop the recording.
+
+9:56
+Thanks.
